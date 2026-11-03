@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.env
+*.log
+비지니스 대략적 지도.txt
