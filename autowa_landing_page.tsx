@@ -145,7 +145,7 @@ const translations = {
     footerContact: "Contact Us (WhatsApp)",
     footerPrivacy: "Privacy Policy",
     footerTerms: "Terms of Service",
-    footerRights: "© 2026 Click 'n GO (to bed). All rights reserved."
+    footerRights: "© 2026 Click 'n GO (to bed). Operated by Toti Castle (Business Reg. No.: 248-27-01627 | 256 Garak-ro, Songpa-gu, Seoul, 05634, Republic of Korea). All rights reserved."
   },
   ko: {
     navFeatures: "주요 기능",
@@ -281,7 +281,7 @@ const translations = {
     footerContact: "도입 상담 (WhatsApp)",
     footerPrivacy: "개인정보 처리방침",
     footerTerms: "서비스 이용약관",
-    footerRights: "© 2026 Click 'n GO (to bed). All rights reserved."
+    footerRights: "© 2026 Click 'n GO (to bed). Operated by Toti Castle (Business Reg. No.: 248-27-01627 | 256 Garak-ro, Songpa-gu, Seoul, 05634, Republic of Korea). All rights reserved."
   },
   ms: {
     navFeatures: "Ciri-ciri",
