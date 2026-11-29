@@ -9,6 +9,7 @@ import {
   Headset, FileText, Languages, MapPin
 } from 'lucide-react';
 import { Pricing } from '@/components/ui/pricing';
+import { LiveDemoSection } from '@/components/ui/live-demo';
 
 const translations = {
   en: {
@@ -939,27 +940,8 @@ export default function App() {
         </div>
       </section>
 
-      {/* 6. Live Demo Section */}
-      <section className="py-24 bg-slate-900 text-white relative overflow-hidden" id="demo">
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 opacity-20">
-           <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[150%] bg-[#25D366] blur-[150px] rounded-full"></div>
-        </div>
-        <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <h2 className="text-4xl font-bold mb-6 break-keep">{t.demoTitle}</h2>
-          <p className="text-emerald-100 text-lg mb-10 max-w-2xl mx-auto break-keep">{t.demoSub}</p>
-          <div className="bg-white p-8 rounded-3xl inline-block shadow-2xl">
-            <div className="w-48 h-48 bg-slate-100 rounded-xl flex items-center justify-center border-2 border-dashed border-slate-300 mb-4 mx-auto relative overflow-hidden">
-               <QrCode className="w-20 h-20 text-slate-400 opacity-50" />
-               <div className="absolute inset-0 flex items-center justify-center">
-                 <span className="bg-[#25D366] text-white text-xs font-bold px-3 py-1 rounded-full">{t.demoScanBadge}</span>
-               </div>
-            </div>
-            <p className="text-slate-800 font-bold flex justify-center items-center gap-2">
-              <MessageSquare className="w-5 h-5 text-[#25D366]" /> {t.demoScan}
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* 6. Live Demo Section (Interactive Multi-Industry AI Simulator) */}
+      <LiveDemoSection lang={lang} />
 
       {/* 7. Pricing Section (UPDATED WITH 21st.dev SHADCN COMPONENT) */}
       <section className="py-16 bg-slate-50 relative overflow-hidden" id="pricing">
@@ -976,8 +958,8 @@ export default function App() {
           plans={[
             {
               name: t.priceBasic,
-              price: "99",
-              yearlyPrice: "79",
+              price: "199",
+              yearlyPrice: "159",
               period: t.perMonth,
               features: [
                 t.pBasic1,
@@ -992,8 +974,8 @@ export default function App() {
             },
             {
               name: t.pricePro,
-              price: "249",
-              yearlyPrice: "199",
+              price: "299",
+              yearlyPrice: "239",
               period: t.perMonth,
               includesHeader: t.pProInc,
               features: [
