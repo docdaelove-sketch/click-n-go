@@ -4,20 +4,114 @@ import fs from 'fs';
 import path from 'path';
 
 const rootDir = process.cwd();
+const BASE_URL = 'https://clickngoai.com';
+
+const PAGES = [
+  {
+    route: '',
+    title: "Click 'n GO | 24/7 WhatsApp AI Booking & Synced Websites for Malaysian SMBs",
+    desc: 'Done-For-You 24/7 WhatsApp AI receptionist, DuitNow deposit verification, and Google-Sheets synced websites at half the price of Wati, SleekFlow & Respond.io.',
+    seoHeading: "Click 'n GO — Done-For-You 24/7 WhatsApp AI Booking for Local Businesses",
+  },
+  {
+    route: 'solutions',
+    title: "8 Target Industries & Live AI Demo | Click 'n GO",
+    desc: 'Purpose-built WhatsApp AI automation for Hair Salons, Spas, Dental Clinics, Auto Detailing, Tuition Centers, Aircond Repair, Home Cleaning & Custom Catering.',
+    seoHeading: '8 Service Industries Powered by Official Meta WhatsApp Cloud API',
+  },
+  {
+    route: 'features',
+    title: "9 Core Features & Google-Sheets Synced Website | Click 'n GO",
+    desc: 'Edit one Google Sheet to update both your Google-SEO shop website and your 24/7 WhatsApp AI bot. Includes DuitNow receipt verification, auto lead sheets & nightly briefings.',
+    seoHeading: '9 Core WhatsApp AI Automations + Google-Sheets Synced Website',
+  },
+  {
+    route: 'compare',
+    title: "Click 'n GO vs Wati, SleekFlow & Respond.io (2026 Comparison)",
+    desc: 'Transparent comparison of pricing, 24h Done-For-You setup, DuitNow deposit checks, and Google-Sheets websites vs Wati.io, SleekFlow, and Respond.io in Malaysia.',
+    seoHeading: "Click 'n GO vs Wati, SleekFlow & Respond.io",
+  },
+  {
+    route: 'pricing',
+    title: "Transparent Pricing (RM 149 - RM 399) & FAQ | Click 'n GO",
+    desc: 'Starts at RM 149/mo with 15-day free trial. Add a Google-Sheets synced shop website for +RM 100/mo (FREE in Scale). 0% markup on official Meta messaging fees.',
+    seoHeading: 'Transparent Monthly Pricing in MYR — Half the Price of Top 3 Tools',
+  },
+  {
+    route: 'contact',
+    title: "Start 15-Day Free Trial | Contact Click 'n GO",
+    desc: 'Launch your custom 24/7 WhatsApp AI receptionist in 24 hours. Contact Click n GO operated by Toti Castle via WhatsApp or info@clickngoai.com.',
+    seoHeading: "Start Your 15-Day Free Trial — Click 'n GO",
+  },
+  {
+    route: 'salon-demo',
+    title: "Live Hair Salon Website Sample (Google Sheets Synced) | Click 'n GO",
+    desc: 'Preview our +RM 100/mo Google-Sheets synced hair salon website featuring stylists, live style pricing gallery, and instant WhatsApp AI booking.',
+    seoHeading: 'Lumi Hair Studio — Live Google-Sheets Synced Salon Website Demo',
+  },
+  {
+    route: 'privacy',
+    title: "Privacy Policy (PDPA & Meta Compliance) | Click 'n GO",
+    desc: 'Official Privacy Policy for Click n GO operated by Toti Castle (Business Reg. No. 248-27-01627). Compliant with Malaysian PDPA and Meta WhatsApp Cloud API policies.',
+    seoHeading: "Privacy Policy — Click 'n GO (Operated by Toti Castle)",
+  },
+  {
+    route: 'terms',
+    title: "Terms of Service | Click 'n GO",
+    desc: 'Official Terms of Service for Click n GO operated by Toti Castle (Business Reg. No. 248-27-01627, 256 Garak-ro, Songpa-gu, Seoul, Republic of Korea).',
+    seoHeading: "Terms of Service — Click 'n GO (Operated by Toti Castle)",
+  },
+];
+
+function renderHtml(page, version) {
+  const canonical = page.route ? `${BASE_URL}/${page.route}/` : `${BASE_URL}/`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${page.title}</title>
+  <meta name="description" content="${page.desc}" />
+  <link rel="canonical" href="${canonical}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="${page.title}" />
+  <meta property="og:description" content="${page.desc}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="${BASE_URL}/click_n_go_logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ["class"],
+      theme: {
+        container: { center: true, padding: "2rem", screens: { "2xl": "1400px" } },
+      },
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-slate-50">
+  <div id="root">
+    <main style="max-width:860px;margin:60px auto;padding:24px;font-family:sans-serif;color:#0f172a;">
+      <h1>${page.seoHeading}</h1>
+      <p>${page.desc}</p>
+      <p>Operated by Toti Castle (Business Reg. No.: 248-27-01627 | 256 Garak-ro, Songpa-gu, Seoul, 05634, Republic of Korea). Contact: info@clickngoai.com</p>
+    </main>
+  </div>
+  <script src="/app.bundle.js?v=${version}"></script>
+</body>
+</html>
+`;
+}
 
 async function run() {
   await build({
     configFile: false,
     root: rootDir,
     plugins: [react()],
-    resolve: {
-      alias: {
-        '@': rootDir,
-      },
-    },
-    define: {
-      'process.env.NODE_ENV': JSON.stringify('production'),
-    },
+    resolve: { alias: { '@': rootDir } },
+    define: { 'process.env.NODE_ENV': JSON.stringify('production') },
     build: {
       outDir: 'dist',
       emptyOutDir: true,
@@ -30,109 +124,44 @@ async function run() {
     },
   });
 
+  const version = Date.now();
   const bundleJs = fs.readFileSync(path.join(rootDir, 'dist', 'app.bundle.js'), 'utf-8');
   fs.writeFileSync(path.join(rootDir, 'app.bundle.js'), bundleJs, 'utf-8');
   fs.writeFileSync(path.join(rootDir, 'public', 'app.bundle.js'), bundleJs, 'utf-8');
 
-  const htmlShell = `<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Click 'n GO (to bed) - 24/7 WhatsApp AI Automation</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: ["class"],
-      theme: {
-        container: {
-          center: true,
-          padding: "2rem",
-          screens: {
-            "2xl": "1400px",
-          },
-        },
-        extend: {
-          colors: {
-            border: "hsl(var(--border))",
-            input: "hsl(var(--input))",
-            ring: "hsl(var(--ring))",
-            background: "hsl(var(--background))",
-            foreground: "hsl(var(--foreground))",
-            primary: {
-              DEFAULT: "hsl(var(--primary))",
-              foreground: "hsl(var(--primary-foreground))",
-            },
-            secondary: {
-              DEFAULT: "hsl(var(--secondary))",
-              foreground: "hsl(var(--secondary-foreground))",
-            },
-            destructive: {
-              DEFAULT: "hsl(var(--destructive))",
-              foreground: "hsl(var(--destructive-foreground))",
-            },
-            muted: {
-              DEFAULT: "hsl(var(--muted))",
-              foreground: "hsl(var(--muted-foreground))",
-            },
-            accent: {
-              DEFAULT: "hsl(var(--accent))",
-              foreground: "hsl(var(--accent-foreground))",
-            },
-            popover: {
-              DEFAULT: "hsl(var(--popover))",
-              foreground: "hsl(var(--popover-foreground))",
-            },
-            card: {
-              DEFAULT: "hsl(var(--card))",
-              foreground: "hsl(var(--card-foreground))",
-            },
-          },
-          borderRadius: {
-            lg: "var(--radius)",
-            md: "calc(var(--radius) - 2px)",
-            sm: "calc(var(--radius) - 4px)",
-          },
-        },
-      },
+  for (const page of PAGES) {
+    const html = renderHtml(page, version);
+    if (!page.route) {
+      fs.writeFileSync(path.join(rootDir, 'index.html'), html, 'utf-8');
+      fs.writeFileSync(path.join(rootDir, 'public', 'index.html'), html, 'utf-8');
+      fs.writeFileSync(path.join(rootDir, '404.html'), html, 'utf-8');
+    } else {
+      const dir = path.join(rootDir, page.route);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf-8');
     }
-  </script>
-  <style>
-    html { scroll-behavior: smooth; }
-    :root {
-      --background: 0 0% 100%;
-      --foreground: 222.2 84% 4.9%;
-      --card: 0 0% 100%;
-      --card-foreground: 222.2 84% 4.9%;
-      --popover: 0 0% 100%;
-      --popover-foreground: 222.2 84% 4.9%;
-      --primary: 142.4 70.2% 48.6%;
-      --primary-foreground: 0 0% 100%;
-      --secondary: 210 40% 96.1%;
-      --secondary-foreground: 222.2 47.4% 11.2%;
-      --muted: 210 40% 96.1%;
-      --muted-foreground: 215.4 16.3% 46.9%;
-      --accent: 142.4 70.2% 95%;
-      --accent-foreground: 142.4 76% 30%;
-      --destructive: 0 84.2% 60.2%;
-      --destructive-foreground: 210 40% 98%;
-      --border: 214.3 31.8% 91.4%;
-      --input: 214.3 31.8% 85%;
-      --ring: 142.4 70.2% 48.6%;
-      --radius: 0.75rem;
-    }
-  </style>
-</head>
-<body class="bg-slate-50">
-  <div id="root"></div>
-  <script src="./app.bundle.js?v=${Date.now()}"></script>
-</body>
-</html>
-`;
+  }
 
-  fs.writeFileSync(path.join(rootDir, 'index.html'), htmlShell, 'utf-8');
-  fs.writeFileSync(path.join(rootDir, 'public', 'index.html'), htmlShell, 'utf-8');
-  console.log('✅ Build complete! app.bundle.js size:', (bundleJs.length / 1024).toFixed(1), 'KB');
+  // Generate sitemap.xml & robots.txt for Google Search Console
+  const today = new Date().toISOString().split('T')[0];
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${PAGES.map(
+  (p) => `  <url>
+    <loc>${p.route ? `${BASE_URL}/${p.route}/` : `${BASE_URL}/`}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${p.route ? 'weekly' : 'daily'}</changefreq>
+    <priority>${p.route ? '0.8' : '1.0'}</priority>
+  </url>`
+).join('\n')}
+</urlset>
+`;
+  const robots = `User-agent: *\nAllow: /\nSitemap: ${BASE_URL}/sitemap.xml\n`;
+
+  fs.writeFileSync(path.join(rootDir, 'sitemap.xml'), sitemap, 'utf-8');
+  fs.writeFileSync(path.join(rootDir, 'robots.txt'), robots, 'utf-8');
+
+  console.log(`✅ Multi-page build complete! Generated ${PAGES.length} SEO routes + sitemap.xml + robots.txt (${(bundleJs.length / 1024).toFixed(1)} KB)`);
 }
 
 run().catch((err) => {
