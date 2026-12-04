@@ -11,7 +11,19 @@ export function PricingPage({ lang, navigate }: PricingPageProps) {
   const isKo = lang === 'ko';
   const [annual, setAnnual] = useState(false);
   const [selectedTier, setSelectedTier] = useState<string>('pro');
+  const [websiteAddons, setWebsiteAddons] = useState<Record<string, boolean>>({
+    starter: false,
+    pro: false,
+    scale: true,
+  });
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const toggleWebsiteAddon = (e: React.MouseEvent, tierId: string) => {
+    e.stopPropagation();
+    if (tierId === 'scale') return;
+    setWebsiteAddons((prev) => ({ ...prev, [tierId]: !prev[tierId] }));
+    setSelectedTier(tierId);
+  };
 
   return (
     <div>
@@ -60,7 +72,9 @@ export function PricingPage({ lang, navigate }: PricingPageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-3 gap-8 items-stretch">
             {PRICING_TIERS.map((tier) => {
-              const price = annual ? tier.yearlyRM : tier.monthlyRM;
+              const basePrice = annual ? tier.yearlyRM : tier.monthlyRM;
+              const hasWebsite = tier.id === 'scale' ? true : Boolean(websiteAddons[tier.id]);
+              const price = basePrice + (tier.id !== 'scale' && hasWebsite ? 100 : 0);
               const isSelected = selectedTier === tier.id;
               return (
                 <div
@@ -114,19 +128,50 @@ export function PricingPage({ lang, navigate }: PricingPageProps) {
                   </div>
 
                   <div>
-                    <div className="mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs">
-                      <span className="font-bold text-slate-700 flex items-center gap-1.5">
-                        <Globe className="w-4 h-4 text-blue-600" />
-                        {isKo ? '구글 시트 웹사이트 추가' : 'Google-Sheets Website'}
+                    <button
+                      type="button"
+                      onClick={(e) => toggleWebsiteAddon(e, tier.id)}
+                      className={`w-full mb-4 p-3.5 rounded-2xl border flex items-center justify-between text-xs transition ${
+                        tier.id === 'scale'
+                          ? 'bg-emerald-50 border-emerald-200 cursor-default'
+                          : hasWebsite
+                          ? 'bg-blue-50 border-blue-400 ring-2 ring-blue-200 shadow-sm'
+                          : 'bg-slate-50 border-slate-200 hover:border-blue-300 hover:bg-blue-50/40'
+                      }`}
+                    >
+                      <span className="font-bold text-slate-800 flex items-center gap-2">
+                        <Globe className={`w-4 h-4 ${hasWebsite ? 'text-blue-600' : 'text-slate-400'}`} />
+                        {isKo ? '구글 시트 웹사이트 추가' : 'Add Google-Sheets Website'}
                       </span>
-                      <span
-                        className={`font-black ${
-                          tier.id === 'scale' ? 'text-emerald-600' : 'text-slate-900'
-                        }`}
-                      >
-                        {tier.websiteAddon}
-                      </span>
-                    </div>
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`font-black ${
+                            tier.id === 'scale'
+                              ? 'text-emerald-600'
+                              : hasWebsite
+                              ? 'text-blue-700'
+                              : 'text-slate-700'
+                          }`}
+                        >
+                          {tier.id === 'scale'
+                            ? isKo
+                              ? '무료 포함 ✓'
+                              : 'INCLUDED FREE'
+                            : hasWebsite
+                            ? '+RM 100 ON'
+                            : '+RM 100 / mo'}
+                        </span>
+                        {tier.id !== 'scale' && (
+                          <span
+                            className={`w-9 h-5 rounded-full p-0.5 transition-colors flex items-center ${
+                              hasWebsite ? 'bg-blue-600 justify-end' : 'bg-slate-300 justify-start'
+                            }`}
+                          >
+                            <span className="w-4 h-4 rounded-full bg-white shadow-sm block" />
+                          </span>
+                        )}
+                      </div>
+                    </button>
 
                     <button
                       onClick={(e) => {

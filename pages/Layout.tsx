@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X, Globe, ArrowRight, ShieldCheck, Mail } from 'lucide-react';
-import { Lang, RoutePath, LEGAL_INFO } from './data';
+import { Lang, RoutePath, LEGAL_INFO, LANG_OPTIONS, NAV_I18N } from './data';
 
 interface LayoutProps {
   currentPath: RoutePath;
@@ -13,13 +13,14 @@ interface LayoutProps {
 export function Layout({ currentPath, navigate, lang, setLang, children }: LayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const isKo = lang === 'ko';
+  const navT = NAV_I18N[lang];
 
-  const navItems: { path: RoutePath; labelEn: string; labelKo: string }[] = [
-    { path: '/solutions', labelEn: 'Solutions (8 Industries)', labelKo: '8대 업종 솔루션' },
-    { path: '/features', labelEn: 'Features & Website', labelKo: '기능 · 웹사이트' },
-    { path: '/compare', labelEn: 'Compare', labelKo: '타사 비교' },
-    { path: '/pricing', labelEn: 'Pricing', labelKo: '요금제' },
-    { path: '/salon-demo', labelEn: 'Live Shop Samples', labelKo: '샘플 웹사이트' },
+  const navItems: { path: RoutePath; label: string }[] = [
+    { path: '/solutions', label: navT.solutions },
+    { path: '/features', label: navT.features },
+    { path: '/compare', label: navT.compare },
+    { path: '/pricing', label: navT.pricing },
+    { path: '/salon-demo', label: navT.samples },
   ];
 
   const handleNav = (e: React.MouseEvent, path: RoutePath) => {
@@ -73,40 +74,53 @@ export function Layout({ currentPath, navigate, lang, setLang, children }: Layou
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
                   }`}
                 >
-                  {isKo ? item.labelKo : item.labelEn}
+                  {item.label}
                 </a>
               );
             })}
           </nav>
 
           {/* Right Actions */}
-          <div className="hidden lg:flex items-center gap-3">
-            <button
-              onClick={() => setLang(isKo ? 'en' : 'ko')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-200 text-slate-600 hover:border-emerald-400 hover:text-emerald-700 transition"
-              title="Switch Language"
-            >
-              <Globe className="w-3.5 h-3.5" />
-              {isKo ? 'EN' : '한국어'}
-            </button>
+          <div className="hidden lg:flex items-center gap-2.5">
+            <div className="inline-flex items-center bg-slate-100 p-1 rounded-full border border-slate-200">
+              {LANG_OPTIONS.map((opt) => (
+                <button
+                  key={opt.code}
+                  onClick={() => setLang(opt.code)}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold transition ${
+                    lang === opt.code
+                      ? 'bg-slate-900 text-white shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
             <a
               href="/contact"
               onClick={(e) => handleNav(e, '/contact')}
               className="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-emerald-500 text-slate-950 font-extrabold text-sm px-4 py-2 rounded-full shadow-sm shadow-[#25D366]/30 transition"
             >
-              {isKo ? '15일 무료 체험' : '15-Day Free Trial'}
+              {navT.trial}
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
 
           {/* Mobile Menu Button */}
           <div className="flex lg:hidden items-center gap-2">
-            <button
-              onClick={() => setLang(isKo ? 'en' : 'ko')}
-              className="px-2.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 text-slate-700"
+            <select
+              value={lang}
+              onChange={(e) => setLang(e.target.value as Lang)}
+              className="px-2.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700"
+              aria-label="Language"
             >
-              {isKo ? 'EN' : 'KO'}
-            </button>
+              {LANG_OPTIONS.map((opt) => (
+                <option key={opt.code} value={opt.code}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="p-2 rounded-lg text-slate-700 hover:bg-slate-100"
@@ -131,7 +145,7 @@ export function Layout({ currentPath, navigate, lang, setLang, children }: Layou
                     : 'text-slate-700 hover:bg-slate-50'
                 }`}
               >
-                {isKo ? item.labelKo : item.labelEn}
+                {item.label}
               </a>
             ))}
             <a
@@ -139,7 +153,7 @@ export function Layout({ currentPath, navigate, lang, setLang, children }: Layou
               onClick={(e) => handleNav(e, '/contact')}
               className="block text-center bg-[#25D366] text-slate-950 font-extrabold py-3 rounded-xl mt-3"
             >
-              {isKo ? '15일 무료 체험 신청하기' : 'Start 15-Day Free Trial'}
+              {navT.trial}
             </a>
           </div>
         )}

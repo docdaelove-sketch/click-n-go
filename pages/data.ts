@@ -1,4 +1,56 @@
-export type Lang = 'en' | 'ko';
+export type Lang = 'en' | 'ms' | 'zh' | 'ko';
+
+export const LANG_OPTIONS: { code: Lang; label: string }[] = [
+  { code: 'en', label: 'EN' },
+  { code: 'ms', label: 'BM' },
+  { code: 'zh', label: '中文' },
+  { code: 'ko', label: '한국어' },
+];
+
+export const NAV_I18N: Record<
+  Lang,
+  {
+    solutions: string;
+    features: string;
+    compare: string;
+    pricing: string;
+    samples: string;
+    trial: string;
+  }
+> = {
+  en: {
+    solutions: 'Solutions (8 Industries)',
+    features: 'Features & Website',
+    compare: 'Compare',
+    pricing: 'Pricing',
+    samples: 'Sample Websites',
+    trial: '15-Day Free Trial',
+  },
+  ms: {
+    solutions: 'Penyelesaian (8 Industri)',
+    features: 'Ciri & Laman Web',
+    compare: 'Bandingkan',
+    pricing: 'Harga',
+    samples: 'Contoh Laman Web',
+    trial: 'Percubaan 15 Hari',
+  },
+  zh: {
+    solutions: '8大行业方案',
+    features: '核心功能与网站',
+    compare: '同类对比',
+    pricing: '订阅价格',
+    samples: '示例网站',
+    trial: '15天免费试用',
+  },
+  ko: {
+    solutions: '8대 업종 솔루션',
+    features: '기능 · 웹사이트',
+    compare: '타사 비교',
+    pricing: '요금제',
+    samples: '샘플 웹사이트',
+    trial: '15일 무료 체험',
+  },
+};
 
 export type RoutePath =
   | '/'

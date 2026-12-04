@@ -455,24 +455,41 @@ export function SalonDemoPage({ lang }: { lang: Lang }) {
         )}
       </div>
 
-      {/* Shop Hero */}
-      <section className="bg-white border-b border-slate-200/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mb-4">
-            <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" /> {template.rating}
+      {/* Luxury Full-Bleed Boutique Hero Banner */}
+      <section className="relative overflow-hidden bg-slate-950 text-white">
+        <img
+          src={services[0]?.image || template.services[0].image}
+          alt={template.shopName}
+          className="absolute inset-0 w-full h-full object-cover opacity-35 scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/40" />
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 text-center">
+          <div className="inline-flex items-center gap-2 text-xs font-bold text-amber-300 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full mb-5">
+            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" /> {template.rating}
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-slate-950 mb-3 tracking-tight">
+          <h1 className="text-4xl sm:text-6xl font-black tracking-tight mb-4 drop-shadow">
             {template.shopName}
           </h1>
-          <p className="text-slate-600 max-w-xl mx-auto text-sm sm:text-base mb-5 leading-relaxed">
+          <p className="text-slate-200 max-w-2xl mx-auto text-base sm:text-lg mb-8 leading-relaxed">
             {isKo ? template.subtitleKo : template.subtitleEn}
           </p>
-          <div className="flex flex-wrap justify-center gap-4 text-xs font-semibold text-slate-500">
-            <span className="flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-emerald-600" /> {template.location}
+          <div className="flex flex-wrap justify-center gap-3 mb-8">
+            <button
+              onClick={() =>
+                openWhatsApp(`Hi ${template.shopName}! I visited your official website and would like to book an appointment.`)
+              }
+              className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-emerald-400 text-slate-950 font-extrabold px-7 py-3.5 rounded-full shadow-lg shadow-[#25D366]/30 transition"
+            >
+              <MessageSquare className="w-5 h-5" />
+              {isKo ? '왓츠앱으로 1초 즉시 예약하기' : 'Book Instantly on WhatsApp'}
+            </button>
+          </div>
+          <div className="flex flex-wrap justify-center gap-4 text-xs font-semibold text-slate-300">
+            <span className="flex items-center gap-1.5 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+              <MapPin className="w-3.5 h-3.5 text-[#25D366]" /> {template.location}
             </span>
-            <span className="flex items-center gap-1.5">
-              <Clock className="w-4 h-4 text-emerald-600" /> {template.hours}
+            <span className="flex items-center gap-1.5 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+              <Clock className="w-3.5 h-3.5 text-[#25D366]" /> {template.hours}
             </span>
           </div>
         </div>

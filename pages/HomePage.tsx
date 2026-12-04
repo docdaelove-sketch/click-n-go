@@ -47,10 +47,20 @@ export function HomePage({ lang, navigate }: HomePageProps) {
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-black text-slate-950 tracking-tight leading-[1.28] mb-6 break-keep">
-                {isKo ? (
+                {lang === 'ko' ? (
                   <>
                     <span className="block">모든 왓츠앱 문의를</span>
                     <span className="block text-[#16a34a] mt-1">확정된 예약과 매출로.</span>
+                  </>
+                ) : lang === 'ms' ? (
+                  <>
+                    <span className="block">Tukar Setiap Mesej WhatsApp</span>
+                    <span className="block text-[#16a34a] mt-1">Menjadi Tempahan Disahkan.</span>
+                  </>
+                ) : lang === 'zh' ? (
+                  <>
+                    <span className="block">将每一条 WhatsApp 咨询</span>
+                    <span className="block text-[#16a34a] mt-1">转化为确定预约与营收。</span>
                   </>
                 ) : (
                   <>
@@ -390,22 +400,22 @@ export function HomePage({ lang, navigate }: HomePageProps) {
             })}
           </div>
 
-          <div className="text-center mt-10 flex flex-wrap justify-center gap-4">
+          <div className="text-center mt-12 flex flex-col sm:flex-row justify-center items-center gap-4">
             <a
               href="/features"
               onClick={(e) => go(e, '/features')}
-              className="inline-flex items-center gap-2 text-sm font-extrabold text-emerald-700 hover:text-emerald-800 bg-white border border-emerald-200 px-5 py-2.5 rounded-full shadow-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 text-base font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 px-8 py-4 rounded-full shadow-lg shadow-emerald-600/25 transition"
             >
-              {isKo ? '9대 핵심 기능 자세히 보기' : 'Explore All 9 Features'}
-              <ArrowRight className="w-4 h-4" />
+              {isKo ? '9대 핵심 기능 자세히 보기' : 'Explore All 9 Core Features'}
+              <ArrowRight className="w-5 h-5" />
             </a>
             <a
               href="/salon-demo"
               onClick={(e) => go(e, '/salon-demo')}
-              className="inline-flex items-center gap-2 text-sm font-extrabold text-slate-800 hover:text-emerald-700 bg-white border border-slate-200 px-5 py-2.5 rounded-full shadow-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 text-base font-extrabold text-white bg-slate-900 hover:bg-slate-800 px-8 py-4 rounded-full shadow-lg transition"
             >
-              <Globe className="w-4 h-4 text-emerald-600" />
-              {isKo ? '구글 시트 연동 미용실 샘플 보기' : 'View Live Hair Salon Website Sample'}
+              <Globe className="w-5 h-5 text-[#25D366]" />
+              {isKo ? '구글 시트 연동 샘플 웹사이트 보기' : 'View Google-Sheets Sample Websites'}
             </a>
           </div>
         </div>
@@ -441,7 +451,20 @@ export function HomePage({ lang, navigate }: HomePageProps) {
             ))}
           </div>
 
-          {/* 3-Step Done-For-You Bar */}
+          {/* 3-Step Done-For-You Header + Bar */}
+          <div className="text-center max-w-2xl mx-auto mb-8 pt-6 border-t border-slate-200/80">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs border border-emerald-200 mb-3">
+              {isKo ? '신청 및 도입 절차' : 'How It Works'}
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-black text-slate-950 mb-2">
+              {isKo ? '어떻게 신청하고 시작하나요? (딱 3단계)' : 'How Do I Get Started? (3 Simple Steps)'}
+            </h3>
+            <p className="text-sm text-slate-600">
+              {isKo
+                ? '어려운 설정 없이 왓츠앱으로 가격표만 보내주시면 내일부터 바로 AI가 일합니다.'
+                : 'No complicated setup — just send your price list on WhatsApp and go live tomorrow.'}
+            </p>
+          </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
