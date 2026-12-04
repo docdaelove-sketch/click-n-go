@@ -20,8 +20,8 @@ export function ComparePage({ lang, navigate }: ComparePageProps) {
           </span>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-950 mb-4 tracking-tight break-keep">
             {isKo
-              ? "Click 'n GO vs Wati · SleekFlow · Respond.io"
-              : "Click 'n GO vs Top 3 WhatsApp Platforms"}
+              ? "Click 'n GO vs 타 유사 왓츠앱 서비스 비교"
+              : "Click 'n GO vs Similar WhatsApp Platforms"}
           </h1>
           <p className="text-slate-600 text-lg max-w-2xl mx-auto break-keep">
             {isKo
@@ -72,7 +72,7 @@ export function ComparePage({ lang, navigate }: ComparePageProps) {
             <div>
               <h3 className="text-xl font-black mb-2 flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-[#25D366]" />
-                {isKo ? '솔직하게 말씀드립니다: 언제 Top 3가 더 나을까요?' : 'Honest Advice: When Should You Choose Top 3 Instead?'}
+                {isKo ? '솔직하게 말씀드립니다: 타 유사 플랫폼이 더 맞는 경우' : 'Honest Advice: When Should You Choose Other Platforms?'}
               </h3>
               <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
                 {isKo

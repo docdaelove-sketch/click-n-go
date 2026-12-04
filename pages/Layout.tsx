@@ -17,7 +17,7 @@ export function Layout({ currentPath, navigate, lang, setLang, children }: Layou
   const navItems: { path: RoutePath; labelEn: string; labelKo: string }[] = [
     { path: '/solutions', labelEn: 'Solutions (8 Industries)', labelKo: '8대 업종 솔루션' },
     { path: '/features', labelEn: 'Features & Website', labelKo: '기능 · 웹사이트' },
-    { path: '/compare', labelEn: 'Compare Top 3', labelKo: 'Top 3 비교' },
+    { path: '/compare', labelEn: 'Compare', labelKo: '타사 비교' },
     { path: '/pricing', labelEn: 'Pricing', labelKo: '요금제' },
     { path: '/salon-demo', labelEn: 'Live Shop Sample', labelKo: '미용실 샘플 웹' },
   ];
@@ -46,12 +46,13 @@ export function Layout({ currentPath, navigate, lang, setLang, children }: Layou
             />
             <div className="flex flex-col">
               <div className="flex items-baseline gap-1">
-                <span className="text-slate-900 font-black text-lg tracking-tight leading-none">
-                  Click <span className="text-[#16a34a]">'nGO</span>
+                <span className="inline-flex items-baseline bg-[#11244d] px-2 py-0.5 rounded-md font-black text-base tracking-tight leading-none shadow-sm">
+                  <span className="text-white">Click 'n</span>
+                  <span className="text-[#fed100]">GO</span>
                 </span>
-                <span className="text-slate-400 font-bold text-[11px]">(to bed)</span>
+                <span className="text-slate-500 font-bold text-[11px]">(to bed)</span>
               </div>
-              <span className="text-[10px] text-emerald-600 font-bold tracking-wider uppercase">
+              <span className="text-[10px] text-emerald-600 font-bold tracking-wider uppercase mt-0.5">
                 Official WhatsApp AI
               </span>
             </div>
@@ -160,7 +161,7 @@ export function Layout({ currentPath, navigate, lang, setLang, children }: Layou
                   className="h-9 w-auto rounded-lg"
                 />
                 <span className="text-white font-black text-lg">
-                  Click <span className="text-[#fed100]">'nGO</span>{' '}
+                  Click 'n<span className="text-[#fed100]">GO</span>{' '}
                   <span className="text-xs text-slate-400 font-semibold">(to bed)</span>
                 </span>
               </a>
@@ -193,7 +194,7 @@ export function Layout({ currentPath, navigate, lang, setLang, children }: Layou
                 </li>
                 <li>
                   <a href="/compare" onClick={(e) => handleNav(e, '/compare')} className="hover:text-[#25D366] transition">
-                    {isKo ? 'Top 3 (Wati·SleekFlow·Respond) 비교' : 'Compare vs Wati / SleekFlow'}
+                    {isKo ? '타 유사 서비스와 비교' : 'Compare vs Similar Platforms'}
                   </a>
                 </li>
                 <li>

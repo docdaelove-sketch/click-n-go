@@ -10,6 +10,7 @@ interface PricingPageProps {
 export function PricingPage({ lang, navigate }: PricingPageProps) {
   const isKo = lang === 'ko';
   const [annual, setAnnual] = useState(false);
+  const [selectedTier, setSelectedTier] = useState<string>('pro');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
@@ -18,7 +19,7 @@ export function PricingPage({ lang, navigate }: PricingPageProps) {
       <section className="bg-white pt-16 pb-12 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs border border-emerald-200 mb-4">
-            {isKo ? 'Top 3 대비 절반 가격 · 15일 무료 체험' : 'Half the Price of Top 3 · 15-Day Free Trial'}
+            {isKo ? '투명한 월 구독 · 15일 무료 체험' : 'Transparent Monthly Plans · 15-Day Free Trial'}
           </span>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-950 mb-4 tracking-tight">
             {isKo ? '숨은 비용 0원, 투명한 월 구독 요금제' : 'Simple, Transparent Pricing in MYR'}
@@ -60,13 +61,15 @@ export function PricingPage({ lang, navigate }: PricingPageProps) {
           <div className="grid lg:grid-cols-3 gap-8 items-stretch">
             {PRICING_TIERS.map((tier) => {
               const price = annual ? tier.yearlyRM : tier.monthlyRM;
+              const isSelected = selectedTier === tier.id;
               return (
                 <div
                   key={tier.id}
-                  className={`rounded-3xl p-8 flex flex-col justify-between bg-white border transition ${
-                    tier.popular
-                      ? 'border-2 border-[#25D366] shadow-xl shadow-emerald-500/10 relative'
-                      : 'border-slate-200 shadow-sm'
+                  onClick={() => setSelectedTier(tier.id)}
+                  className={`rounded-3xl p-8 flex flex-col justify-between bg-white cursor-pointer relative transition-all duration-300 ${
+                    isSelected
+                      ? 'border-2 border-[#25D366] ring-4 ring-[#25D366]/20 shadow-[0_12px_40px_rgba(37,211,102,0.25)] scale-[1.03] z-10'
+                      : 'border border-slate-200 shadow-sm hover:-translate-y-1.5 hover:border-emerald-400 hover:shadow-[0_12px_30px_rgba(37,211,102,0.16)]'
                   }`}
                 >
                   <div>
@@ -126,9 +129,12 @@ export function PricingPage({ lang, navigate }: PricingPageProps) {
                     </div>
 
                     <button
-                      onClick={() => navigate('/contact')}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        navigate('/contact');
+                      }}
                       className={`w-full py-3.5 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2 ${
-                        tier.popular
+                        isSelected
                           ? 'bg-[#25D366] hover:bg-emerald-500 text-slate-950 shadow-md'
                           : 'bg-slate-900 hover:bg-slate-800 text-white'
                       }`}

@@ -72,24 +72,24 @@ export function HomePage({ lang, navigate }: HomePageProps) {
                   <CheckCircle2 className="w-5 h-5 text-[#16a34a] shrink-0 mt-0.5" />
                   <span>
                     {isKo
-                      ? '담당자별·서비스 소요시간 자동 계산으로 중복 예약 및 노쇼 80% 차단'
-                      : 'Staff & service-duration booking with DuitNow deposits to cut no-shows by 80%'}
+                      ? '사장님이 바쁘거나 잠든 사이에도 AI가 왓츠앱으로 예약과 예약금까지 알아서 받습니다.'
+                      : 'AI replies to WhatsApp inquiries, books slots, and collects deposits automatically — even while you sleep.'}
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-5 h-5 text-[#16a34a] shrink-0 mt-0.5" />
                   <span>
                     {isKo
-                      ? '복잡한 챗봇 조립 0% — 메뉴판만 보내주시면 24시간 내 완벽 세팅'
-                      : 'Zero DIY flow builders — send your price list and go live in 24 hours'}
+                      ? '어려운 IT 설정은 저희가 다 해드립니다 — 가게 가격표와 영업시간만 보내주시면 바로 시작합니다.'
+                      : 'Zero technical setup for you — just share your price list and hours, and our team launches everything.'}
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-5 h-5 text-[#16a34a] shrink-0 mt-0.5" />
                   <span>
                     {isKo
-                      ? '구글 시트 1개로 공식 매장 홈페이지 + 왓츠앱 AI 가격표 동시 관리'
-                      : 'Update one Google Sheet to sync both your shop website and WhatsApp AI'}
+                      ? '원하시면 가게 공식 홈페이지까지 함께 만들어, 구글 검색부터 왓츠앱 예약까지 하나로 연결해 드립니다.'
+                      : 'Add a matching shop website to showcase your work on Google and turn visitors straight into WhatsApp bookings.'}
                   </span>
                 </li>
               </ul>
@@ -195,32 +195,40 @@ export function HomePage({ lang, navigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 2. CONCRETE METRICS & OFFICIAL INFRASTRUCTURE BAR */}
+      {/* 2. CONCRETE METRICS & WHATSAPP OFFICIAL TRUST BAR */}
       <section className="bg-slate-950 text-white py-10 border-y border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-[#25D366] mb-1">0.8s</div>
+              <div className="text-2xl sm:text-3xl font-black text-[#25D366] mb-1.5">
+                {isKo ? '1초 즉시 답변' : 'Instant 1s Reply'}
+              </div>
               <div className="text-xs sm:text-sm text-slate-300 font-medium">
-                {isKo ? '평균 AI 첫 응답 속도' : 'Average AI Response Time'}
+                {isKo ? '기다림 없이 손님 문의 바로 응대' : 'Customers never wait or leave'}
               </div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-[#25D366] mb-1">80%↓</div>
+              <div className="text-2xl sm:text-3xl font-black text-[#25D366] mb-1.5">
+                {isKo ? '노쇼 80% ↓' : '80% Fewer No-Shows'}
+              </div>
               <div className="text-xs sm:text-sm text-slate-300 font-medium">
-                {isKo ? '예약금·알림으로 노쇼 감소' : 'Drop in Costly No-Shows'}
+                {isKo ? '예약금·자동 알림으로 빈 시간 방지' : 'Upfront deposits & auto-reminders'}
               </div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-[#25D366] mb-1">24 / 7</div>
+              <div className="text-2xl sm:text-3xl font-black text-[#25D366] mb-1.5">
+                {isKo ? '24시간 · 4개 국어' : '24/7 · 4 Languages'}
+              </div>
               <div className="text-xs sm:text-sm text-slate-300 font-medium">
-                {isKo ? '영·말·중·한 4개 국어 무휴 응대' : 'EN · BM · CN · KR Coverage'}
+                {isKo ? '밤·휴일에도 영·말·중·한 자동 상담' : 'Always open in EN, BM, CN & KR'}
               </div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-[#25D366] mb-1">100%</div>
+              <div className="text-2xl sm:text-3xl font-black text-[#25D366] mb-1.5">
+                {isKo ? '왓츠앱 공식 인증' : 'WhatsApp Official'}
+              </div>
               <div className="text-xs sm:text-sm text-slate-300 font-medium">
-                {isKo ? '공식 Meta Cloud API (차단 0%)' : 'Official Meta Cloud API'}
+                {isKo ? '왓츠앱 본사 허가 방식으로 안전 운영' : 'Approved safe business connection'}
               </div>
             </div>
           </div>

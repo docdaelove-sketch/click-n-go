@@ -27,15 +27,15 @@ const PAGES = [
   },
   {
     route: 'compare',
-    title: "Click 'n GO vs Wati, SleekFlow & Respond.io (2026 Comparison)",
-    desc: 'Transparent comparison of pricing, 24h Done-For-You setup, DuitNow deposit checks, and Google-Sheets websites vs Wati.io, SleekFlow, and Respond.io in Malaysia.',
-    seoHeading: "Click 'n GO vs Wati, SleekFlow & Respond.io",
+    title: "Click 'n GO vs Similar WhatsApp Platforms (2026 Comparison)",
+    desc: 'Transparent comparison of pricing, 24h Done-For-You setup, DuitNow deposit checks, and Google-Sheets websites vs other WhatsApp automation platforms in Malaysia.',
+    seoHeading: "Click 'n GO vs Similar WhatsApp Platforms",
   },
   {
     route: 'pricing',
     title: "Transparent Pricing (RM 149 - RM 399) & FAQ | Click 'n GO",
     desc: 'Starts at RM 149/mo with 15-day free trial. Add a Google-Sheets synced shop website for +RM 100/mo (FREE in Scale). 0% markup on official Meta messaging fees.',
-    seoHeading: 'Transparent Monthly Pricing in MYR — Half the Price of Top 3 Tools',
+    seoHeading: 'Transparent Monthly Pricing in MYR — Built for Local Businesses',
   },
   {
     route: 'contact',
