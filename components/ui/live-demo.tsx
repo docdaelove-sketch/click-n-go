@@ -236,7 +236,9 @@ export function LiveDemoSection({ lang }: { lang: string }) {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [messages, isTyping]);
 
-  const handleSend = (customText?: string) => {
+  const DEMO_AI_ENDPOINT = 'https://clickngo-demo-ai.docdaelove.workers.dev';
+
+  const handleSend = async (customText?: string) => {
     const text = (customText ?? inputText).trim();
     if (!text || isTyping) return;
 
@@ -246,16 +248,80 @@ export function LiveDemoSection({ lang }: { lang: string }) {
       text,
       time: getNowTime(),
     };
-    setMessages((prev) => [...prev, userMsg]);
+    const nextHistory = [...messages, userMsg];
+    setMessages(nextHistory);
     if (!customText) setInputText('');
     setIsTyping(true);
 
+    // 1. Try real Gemini 2.5 Flash AI via Cloudflare Worker first
+    try {
+      const res = await fetch(DEMO_AI_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          industry,
+          message: text,
+          history: messages.slice(-8),
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.reply) {
+          let badge: string | undefined = isKo ? '🤖 실시간 Gemini AI 응답' : '🤖 Live Gemini AI';
+          if (data.booking) {
+            const b = data.booking;
+            setBookings((prev) => [
+              {
+                id: `ai-${Date.now()}`,
+                customer: b.customer || (isKo ? '신규 고객님' : 'Guest'),
+                service: b.service || preset.services[0].name,
+                staff: b.staff || preset.staffList[0].split(' ')[0],
+                time: b.time || '3:00 PM',
+                priceRM: Number(b.priceRM) || preset.services[0].priceRM,
+                status: 'NEW · AI Booked',
+                isNew: true,
+              },
+              ...prev,
+            ]);
+            badge = isKo ? '📅 실시간 캘린더 자동 등록' : '📅 Synced to Live Calendar';
+          }
+          if (data.depositVerified) {
+            setBookings((prev) =>
+              prev.map((b, idx) => (idx === 0 ? { ...b, status: 'Deposit Paid' } : b))
+            );
+            badge = isKo ? '💳 예약금 AI 자동 확인' : '💳 AI Deposit Verified';
+          }
+          if (data.handoffReason) {
+            setAlerts((prev) => [
+              `${isKo ? '전문 상담 토스' : 'Human Handoff'}: "${data.handoffReason}"`,
+              ...prev,
+            ]);
+            badge = isKo ? '🚨 사장님 알림 전송됨' : '🚨 Staff Alert Sent';
+          }
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: `a-${Date.now()}`,
+              sender: 'ai',
+              text: data.reply,
+              time: getNowTime(),
+              badge,
+            },
+          ]);
+          setIsTyping(false);
+          return;
+        }
+      }
+    } catch {
+      // Fallback safely below if Worker is temporarily unreachable
+    }
+
+    // 2. Safe local fallback (NEVER misclassifies unrelated questions as bookings!)
     setTimeout(() => {
       const lower = text.toLowerCase();
       let reply = '';
       let badge: string | undefined;
 
-      // 1. Complex / Handoff detection
       if (
         lower.includes('bleach') ||
         lower.includes('탈색') ||
@@ -268,16 +334,14 @@ export function LiveDemoSection({ lang }: { lang: string }) {
         lower.includes('환불')
       ) {
         reply = isKo
-          ? '안전한 시술 확인을 위해 담당 전문 매니저님께 방금 내용을 바로 전달해 드렸습니다! 👩‍⚕️\n잠시만 기다려 주시면 담당자가 5분 이내로 직접 답변드릴게요.'
+          ? '안전한 확인을 위해 담당 전문 매니저님께 방금 내용을 바로 전달해 드렸습니다! 👩‍⚕️\n잠시만 기다려 주시면 담당자가 5분 이내로 직접 답변드릴게요.'
           : 'For your safety, I have immediately alerted our senior specialist to review this! 👩‍⚕️\nA human staff member will reply directly to you within 5 minutes.';
         badge = isKo ? '🚨 사장님 알림 전송됨' : '🚨 Staff Alert Sent';
         setAlerts((prev) => [
           `${isKo ? '전문 상담 토스' : 'Human Handoff'}: "${text.slice(0, 38)}..."`,
           ...prev,
         ]);
-      }
-      // 2. Deposit / Payment confirmation
-      else if (
+      } else if (
         lower.includes('deposit') ||
         lower.includes('duitnow') ||
         lower.includes('paid') ||
@@ -286,22 +350,32 @@ export function LiveDemoSection({ lang }: { lang: string }) {
         lower.includes('예약금')
       ) {
         reply = isKo
-          ? '✅ AI 영수증 확인 완료! RM 30 예약금 입금이 정상 확인되었습니다.\n예약이 최종 확정되었으며, 방문 하루 전 왓츠앱으로 자동 리마인더를 보내드릴게요! 😊'
-          : '✅ Deposit Verified by AI! Your RM 30 DuitNow payment is confirmed.\nYour slot is officially locked in — we will send you an auto-reminder 24 hours before your visit! 😊';
+          ? '✅ AI 영수증 확인 완료! 예약금 입금이 정상 확인되었습니다.\n예약이 최종 확정되었으며, 방문 하루 전 왓츠앱으로 자동 리마인더를 보내드릴게요! 😊'
+          : '✅ Deposit Verified by AI! Your DuitNow payment is confirmed.\nYour slot is officially locked in — we will send you an auto-reminder 24 hours before your visit! 😊';
         badge = isKo ? '💳 예약금 AI 자동 확인' : '💳 AI Deposit Verified';
         setBookings((prev) =>
           prev.map((b, idx) => (idx === 0 ? { ...b, status: 'Deposit Paid' } : b))
         );
-      }
-      // 3. Booking intent
-      else if (
+      } else if (
+        lower.includes('선생') ||
+        lower.includes('몇 분') ||
+        lower.includes('몇명') ||
+        lower.includes('디자이너') ||
+        lower.includes('스태프') ||
+        lower.includes('원장') ||
+        lower.includes('staff') ||
+        lower.includes('stylist') ||
+        lower.includes('doctor') ||
+        lower.includes('therapist')
+      ) {
+        reply = isKo
+          ? `저희 ${preset.shopName}에는 총 ${preset.staffList.length}분의 전문 담당자님이 계십니다! 😊\n• ${preset.staffList.join('\n• ')}\n\n원하시는 담당자님과 시간을 말씀해 주시면 바로 예약해 드릴게요!`
+          : `We currently have ${preset.staffList.length} specialists at ${preset.shopName}! 😊\n• ${preset.staffList.join('\n• ')}\n\nLet me know who you'd like to book with!`;
+        badge = isKo ? '👥 담당자 안내' : '👥 Staff Info';
+      } else if (
         lower.includes('book') ||
         lower.includes('예약') ||
-        lower.includes('pm') ||
-        lower.includes('am') ||
-        lower.includes('시') ||
-        lower.includes('tomorrow') ||
-        lower.includes('내일')
+        /\d{1,2}\s?(?:am|pm|시)/i.test(text)
       ) {
         const chosenService =
           preset.services.find(
@@ -331,19 +405,17 @@ export function LiveDemoSection({ lang }: { lang: string }) {
         setBookings((prev) => [newBooking, ...prev]);
 
         reply = isKo
-          ? `네, ${customerName}님! 🎉\n내일 ${slotTime} ${staffName} 쌤 [${chosenService.name} / ${chosenService.duration}] 예약이 실시간 달력에 자동 등록되었습니다!\n\n예약 확정을 위해 예약금 RM 30(DuitNow QR) 입금 후 영수증을 보내주세요. (오른쪽 실시간 예약판을 확인해 보세요 👉)`
+          ? `네, ${customerName}님! 🎉\n내일 ${slotTime} ${staffName} 담당 [${chosenService.name} / ${chosenService.duration}] 예약이 실시간 달력에 자동 등록되었습니다!\n\n예약 확정을 위해 예약금 RM 30(DuitNow QR) 입금 후 영수증을 보내주세요. (오른쪽 실시간 예약판을 확인해 보세요 👉)`
           : `Awesome, ${customerName}! 🎉\nYour ${chosenService.name} (${chosenService.duration}, RM ${chosenService.priceRM}) with ${staffName} at ${slotTime} is now synced to our live calendar!\n\nTo lock in your slot, please send the RM 30 DuitNow deposit receipt here. (Check the Live Dashboard on the right 👉)`;
         badge = isKo ? '📅 실시간 캘린더 자동 등록' : '📅 Synced to Live Calendar';
-      }
-      // 4. Price / Menu / General FAQ
-      else {
+      } else {
         const menuLines = preset.services
           .map((s) => `• ${s.name} (${s.duration}) — RM ${s.priceRM}`)
           .join('\n');
         reply = isKo
-          ? `저희 ${preset.shopName} 주요 메뉴와 가격표입니다! ✨\n\n${menuLines}\n\n📍 위치: ${preset.location}\n원하시는 시술과 시간을 말씀해 주시면 1초 만에 빈 자리를 확인해 드릴게요!`
+          ? `저희 ${preset.shopName} 주요 서비스와 가격표입니다! ✨\n\n${menuLines}\n\n📍 위치: ${preset.location}\n원하시는 서비스와 시간을 말씀해 주시면 1초 만에 빈 자리를 확인해 드릴게요!`
           : `Here are our popular services at ${preset.shopName}! ✨\n\n${menuLines}\n\n📍 Location: ${preset.location}\nJust tell me your preferred service & time, and I'll book it for you instantly!`;
-        badge = isKo ? '⚡ 0.8초 자동 응대' : '⚡ Instant 0.8s FAQ';
+        badge = isKo ? '⚡ 1초 자동 응대' : '⚡ Instant 1s FAQ';
       }
 
       setMessages((prev) => [
@@ -357,7 +429,7 @@ export function LiveDemoSection({ lang }: { lang: string }) {
         },
       ]);
       setIsTyping(false);
-    }, 650);
+    }, 550);
   };
 
   const totalRevenue = bookings.reduce((sum, b) => sum + b.priceRM, 0);
