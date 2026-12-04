@@ -89,7 +89,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
                     type="text"
                     value={shopName}
                     onChange={(e) => setShopName(e.target.value)}
-                    placeholder={isKo ? '예: 루미 헤어 스튜디오 몽키아라점' : 'e.g., Lumi Hair Studio Mont Kiara'}
+                    placeholder={isKo ? '예: 루미 헤어 / 브라이트 치과 / KL 디테일링' : 'e.g., Lumi Studio / Bright Dental / KL Auto Care'}
                     className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#25D366]"
                   />
                 </div>

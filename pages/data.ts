@@ -229,7 +229,7 @@ export const PRICING_TIERS = [
     ],
     featuresKo: [
       '24시간 다국어 AI 상담 (영어·말레이어·중국어·한국어)',
-      '스태프·시술시간별 구글 캘린더 자동 예약',
+      '담당자·서비스 소요시간별 구글 캘린더 자동 예약',
       '복잡한 전문 질문 사장님 즉시 알림 토스',
       '구글 시트 단골 고객 리드 자동 축적',
       '메뉴판만 주시면 24시간 내 세팅 대행 포함',
@@ -311,13 +311,13 @@ export const FAQ_ITEMS = [
     qEn: 'Do I have to build complex chatbot flows myself?',
     qKo: 'Wati나 SleekFlow처럼 제가 직접 복잡한 챗봇을 조립해야 하나요?',
     aEn: 'No! Just send us your price list photo, opening hours, and staff names. We configure your entire AI assistant and Google Sheet within 24 hours.',
-    aKo: '아니요! 메뉴판 사진, 영업시간, 디자이너/스태프 이름만 보내주시면 저희가 24시간 안에 AI 봇과 구글 시트를 100% 세팅해 드립니다.',
+    aKo: '아니요! 서비스 가격표, 영업시간, 담당자/팀원 이름만 보내주시면 저희가 24시간 안에 AI 봇과 구글 시트를 100% 세팅해 드립니다.',
   },
   {
     qEn: 'How does the +RM 100 Google-Sheets Website work?',
     qKo: '+RM 100 구글 시트 연동 홈페이지는 어떻게 작동하나요?',
-    aEn: 'We give you a sleek, mobile-first shop website showcasing your team, style photos, and prices. Whenever you update a price or promo in your simple Google Sheet, BOTH your website and your WhatsApp AI update automatically within minutes.',
-    aKo: '디자이너 소개, 시술 스타일 사진, 가격표가 담긴 멋진 모바일 홈페이지를 만들어 드립니다. 사장님이 구글 엑셀(시트)에서 가격이나 공지만 고치면, 홈페이지와 왓츠앱 AI 답변이 동시에 자동 업데이트됩니다.',
+    aEn: 'We give you a sleek, mobile-first shop website showcasing your team, service photos, and prices. Whenever you update a price or promo in your simple Google Sheet, BOTH your website and your WhatsApp AI update automatically within minutes.',
+    aKo: '팀·전문가 소개, 서비스 사진, 가격표가 담긴 멋진 모바일 홈페이지를 만들어 드립니다. 사장님이 구글 엑셀(시트)에서 가격이나 공지만 고치면, 홈페이지와 왓츠앱 AI 답변이 동시에 자동 업데이트됩니다.',
   },
   {
     qEn: 'Can I cancel anytime after the 15-day free trial?',

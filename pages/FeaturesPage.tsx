@@ -34,9 +34,9 @@ export function FeaturesPage({ lang, navigate }: FeaturesPageProps) {
     {
       icon: Calendar,
       titleEn: 'Staff & Duration-Aware Calendar',
-      titleKo: '스태프·시술시간별 구글 캘린더 예약',
-      descEn: 'Automatically checks stylist off-days and calculates 30m cuts vs 3-hour perms so double bookings never happen.',
-      descKo: '디자이너 휴무일과 30분 커트·3시간 펌 소요 시간을 계산해 겹치는 예약을 원천 차단합니다.',
+      titleKo: '담당자·서비스 소요시간별 구글 캘린더 예약',
+      descEn: 'Automatically checks staff off-days and calculates 30m vs 3-hour service durations so double bookings never happen.',
+      descKo: '담당자 휴무일과 서비스별 소요 시간(30분~3시간)을 자동 계산해 겹치는 예약을 원천 차단합니다.',
     },
     {
       icon: CreditCard,
@@ -49,8 +49,8 @@ export function FeaturesPage({ lang, navigate }: FeaturesPageProps) {
       icon: ShieldAlert,
       titleEn: 'Smart Human Handoff Alerts',
       titleKo: '복잡한 전문 질문 사장님 즉시 토스',
-      descEn: 'For sensitive questions (bleached hair safety, pregnancy, refunds), AI never guesses — it immediately alerts your staff.',
-      descKo: '탈색 모발 펌, 임산부 시술, 환불 같은 민감 질문은 AI가 헛소리하지 않고 즉시 사장님께 알림을 보냅니다.',
+      descEn: 'For sensitive questions (safety/medical concerns, custom quotes, refunds), AI never guesses — it immediately alerts your staff.',
+      descKo: '안전·의료 문의, 특수 견적, 환불·컴플레인 같은 민감 질문은 AI가 헛소리하지 않고 즉시 사장님께 알림을 보냅니다.',
     },
     {
       icon: Bell,
@@ -64,14 +64,14 @@ export function FeaturesPage({ lang, navigate }: FeaturesPageProps) {
       titleEn: 'Post-Visit 5-Star Google Review Booster',
       titleKo: '방문 후 구글 지도 5점 리뷰 자동 유도',
       descEn: 'Follows up automatically after completed appointments to turn happy customers into 5-star Google Maps reviews.',
-      descKo: '시술이 끝난 만족 고객에게 자동으로 구글 리뷰 링크를 보내 지역 검색 순위를 끌어올립니다.',
+      descKo: '서비스가 끝난 만족 고객에게 자동으로 구글 리뷰 링크를 보내 지역 검색 순위를 끌어올립니다.',
     },
     {
       icon: Database,
       titleEn: 'Automatic Customer Lead Sheet (PDPA-Safe)',
       titleKo: '자동 단골 리드 장부 (구글 시트 · PDPA 준수)',
       descEn: 'Every chat & booking logs name, phone, service history, and opt-in birthday to your private Google Sheet for future promos.',
-      descKo: '대화·예약 고객의 번호·이름·시술 이력·수신 동의(생일 포함)가 사장님 전용 비공개 시트에 자동 축적됩니다.',
+      descKo: '대화·예약 고객의 번호·이름·이용 이력·수신 동의(생일 포함)가 사장님 전용 비공개 시트에 자동 축적됩니다.',
     },
     {
       icon: BarChart3,
@@ -126,15 +126,15 @@ export function FeaturesPage({ lang, navigate }: FeaturesPageProps) {
               </h2>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 break-keep">
                 {isKo
-                  ? '왓츠앱은 대화가 강하지만 스타일 사진과 디자이너 소개를 한눈에 보여주기 어렵습니다. 웹사이트가 시각화를 담당하고, 왓츠앱 AI는 가격 답변 + 웹사이트 링크를 함께 보내며 채팅 안에서 바로 예약을 끝냅니다.'
-                  : 'WhatsApp excels at instant booking, while your website showcases stylist profiles, hair/service photos, and Google SEO. Both pull live from the exact same Google Sheet so prices never go out of sync.'}
+                  ? '왓츠앱은 대화가 강하지만 서비스 사진·포트폴리오와 팀 소개를 한눈에 보여주기 어렵습니다. 웹사이트가 시각화를 담당하고, 왓츠앱 AI는 가격 답변 + 웹사이트 링크를 함께 보내며 채팅 안에서 바로 예약을 끝냅니다.'
+                  : 'WhatsApp excels at instant booking, while your website showcases your team profiles, service gallery, and Google SEO. Both pull live from the exact same Google Sheet so prices never go out of sync.'}
               </p>
               <button
                 onClick={() => navigate('/salon-demo')}
                 className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-emerald-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-full transition"
               >
                 <Globe className="w-5 h-5" />
-                {isKo ? '구글 시트 연동 미용실 샘플 직접 보기' : 'Preview Live Google-Sheets Salon Website'}
+                {isKo ? '구글 시트 연동 샘플 홈페이지 보기' : 'Preview Live Google-Sheets Website Sample'}
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -145,7 +145,7 @@ export function FeaturesPage({ lang, navigate }: FeaturesPageProps) {
                   STEP 1 · {isKo ? '사장님 구글 스프레드시트 (1곳만 수정!)' : 'Owner\'s Single Google Sheet'}
                 </div>
                 <div className="text-sm font-mono text-white">
-                  Korean C-Curl Perm | Jenny | RM 320 → <span className="text-[#25D366] font-bold">RM 290 (Promo!)</span>
+                  Signature Service Package | RM 320 → <span className="text-[#25D366] font-bold">RM 290 (Promo!)</span>
                 </div>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
@@ -155,8 +155,8 @@ export function FeaturesPage({ lang, navigate }: FeaturesPageProps) {
                   </div>
                   <p className="text-xs text-slate-300">
                     {isKo
-                      ? '디자이너 소개·스타일 사진·프로모션 가격표가 1분 만에 자동 업데이트!'
-                      : 'Stylist gallery, photos & RM 290 promo badge update automatically.'}
+                      ? '팀 소개·서비스 사진·프로모션 가격표가 1분 만에 자동 업데이트!'
+                      : 'Team gallery, service photos & RM 290 promo badge update automatically.'}
                   </p>
                 </div>
                 <div className="bg-slate-900 border border-slate-700 rounded-2xl p-4">
@@ -165,8 +165,8 @@ export function FeaturesPage({ lang, navigate }: FeaturesPageProps) {
                   </div>
                   <p className="text-xs text-slate-300">
                     {isKo
-                      ? '"지금 펌 RM 290 프로모션 중이에요! 사진 보기 👉 [링크] 예약해 드릴까요?"'
-                      : '"Korean Perm is RM 290 right now! View photos 👉 [link]. Ready to book?"'}
+                      ? '"지금 RM 290 프로모션 중이에요! 사진 보기 👉 [링크] 예약해 드릴까요?"'
+                      : '"It is RM 290 on promo right now! View photos 👉 [link]. Ready to book?"'}
                   </p>
                 </div>
               </div>

@@ -71,6 +71,7 @@ function renderHtml(page, version) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${page.title}</title>
+  <link rel="icon" type="image/png" href="/click_n_go_logo.png" />
   <meta name="description" content="${page.desc}" />
   <link rel="canonical" href="${canonical}" />
   <meta property="og:type" content="website" />

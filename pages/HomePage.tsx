@@ -76,8 +76,8 @@ export function HomePage({ lang, navigate }: HomePageProps) {
                   <CheckCircle2 className="w-5 h-5 text-[#16a34a] shrink-0 mt-0.5" />
                   <span>
                     {isKo
-                      ? '디자이너·시술시간 자동 계산으로 중복 예약 및 노쇼 80% 차단'
-                      : 'Staff & duration-aware booking with DuitNow deposits to cut no-shows by 80%'}
+                      ? '담당자별·서비스 소요시간 자동 계산으로 중복 예약 및 노쇼 80% 차단'
+                      : 'Staff & service-duration booking with DuitNow deposits to cut no-shows by 80%'}
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -259,7 +259,7 @@ export function HomePage({ lang, navigate }: HomePageProps) {
                   <span className="font-black text-rose-500 mt-0.5">✕</span>
                   <span>
                     {isKo
-                      ? '시술·운전·수면 중 답장이 10분만 늦어져도 손님은 경쟁 가게로 이탈합니다.'
+                      ? '업무·상담·운전·수면 중 답장이 10분만 늦어져도 손님은 경쟁 업체로 이탈합니다.'
                       : 'Delayed replies while busy with clients send hot leads straight to competitors.'}
                   </span>
                 </li>
@@ -267,8 +267,8 @@ export function HomePage({ lang, navigate }: HomePageProps) {
                   <span className="font-black text-rose-500 mt-0.5">✕</span>
                   <span>
                     {isKo
-                      ? '예약금 없이 3시간 펌·시술 예약만 잡아놨다가 노쇼로 RM 300+ 손실이 발생합니다.'
-                      : 'Unpaid 3-hour bookings turn into costly no-shows with empty chairs.'}
+                      ? '예약금 없이 장시간 예약만 잡아놨다가 노쇼로 큰 매출 손실이 발생합니다.'
+                      : 'Unpaid multi-hour bookings turn into costly no-shows and empty slots.'}
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
@@ -342,7 +342,7 @@ export function HomePage({ lang, navigate }: HomePageProps) {
                 titleEn: '24/7 AI Receptionist',
                 titleKo: '24시간 AI 예약·상담원',
                 descEn: 'Answers pricing, location, and duration FAQs in EN/BM/CN/KR and books staff calendars without overlap.',
-                descKo: '가격·위치·소요시간을 4개 국어로 응대하고 디자이너별 휴무일을 계산해 중복 없이 예약합니다.',
+                descKo: '가격·위치·소요시간을 4개 국어로 응대하고 담당자별 휴무일을 계산해 중복 없이 예약합니다.',
               },
               {
                 icon: CreditCard,
@@ -355,8 +355,8 @@ export function HomePage({ lang, navigate }: HomePageProps) {
                 icon: FileSpreadsheet,
                 titleEn: 'Google-Sheets Shop Website',
                 titleKo: '구글 시트 연동 공식 웹',
-                descEn: 'Showcase stylists, style photos, and prices visually. Edit one Google Sheet to sync both web and AI.',
-                descKo: '디자이너 소개와 스타일 사진을 깔끔하게 보여주고, 구글 엑셀 1개로 홈페이지와 AI를 동시 수정합니다.',
+                descEn: 'Showcase your team, service photos, and prices visually. Edit one Google Sheet to sync both web and AI.',
+                descKo: '팀·전문가 소개와 서비스 사진을 깔끔하게 보여주고, 구글 엑셀 1개로 홈페이지와 AI를 동시 수정합니다.',
               },
               {
                 icon: Database,
