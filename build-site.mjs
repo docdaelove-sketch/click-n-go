@@ -9,8 +9,8 @@ const BASE_URL = 'https://clickngoai.com';
 const PAGES = [
   {
     route: '',
-    title: "Click 'n GO | 24/7 WhatsApp AI Booking & Synced Websites for Malaysian SMBs",
-    desc: 'Done-For-You 24/7 WhatsApp AI receptionist, DuitNow deposit verification, and Google-Sheets synced websites at half the price of Wati, SleekFlow & Respond.io.',
+    title: "Click 'n GO | 24/7 WhatsApp AI Booking & Synced Websites for Local Businesses",
+    desc: 'Turn every WhatsApp chat into a confirmed booking. Done-For-You 24/7 multilingual AI receptionist, DuitNow deposit verification, and Google-Sheets synced shop websites.',
     seoHeading: "Click 'n GO — Done-For-You 24/7 WhatsApp AI Booking for Local Businesses",
   },
   {

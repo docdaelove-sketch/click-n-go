@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
+  XCircle,
   ShieldCheck,
   Clock,
   Sparkles,
@@ -9,10 +10,13 @@ import {
   FileSpreadsheet,
   Calculator,
   MessageSquare,
-  Zap,
+  CreditCard,
+  Star,
   Globe,
+  Bell,
+  Database,
 } from 'lucide-react';
-import { Lang, RoutePath } from './data';
+import { EIGHT_INDUSTRIES, Lang, RoutePath } from './data';
 
 interface HomePageProps {
   lang: Lang;
@@ -33,203 +37,433 @@ export function HomePage({ lang, navigate }: HomePageProps) {
 
   return (
     <div>
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/40 to-slate-50 pt-16 pb-24">
+      {/* 1. SPLIT HERO: Left Premium Copy + Right Visual WhatsApp Product Preview */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/35 to-slate-50 pt-14 pb-20 lg:pt-20 lg:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100/80 text-emerald-800 font-bold text-xs mb-6 border border-emerald-200">
-              <Sparkles className="w-3.5 h-3.5 text-[#16a34a]" />
-              {isKo
-                ? '말레이시아 로컬 비즈니스 전용 · 공식 Meta WhatsApp Cloud API'
-                : 'Built for Malaysian Local Businesses · Official Meta WhatsApp Cloud API'}
-            </div>
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            {/* LEFT COLUMN: Clear Value & Advantages */}
+            <div className="lg:col-span-6 text-left">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100/80 text-emerald-800 font-bold text-xs mb-6 border border-emerald-200">
+                <Sparkles className="w-3.5 h-3.5 text-[#16a34a]" />
+                {isKo
+                  ? '공식 Meta WhatsApp Cloud API · 24시간 전담 세팅'
+                  : 'Official Meta WhatsApp Cloud API · 24-Hour Done-For-You Setup'}
+              </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-[1.12] mb-6 break-keep">
-              {isKo ? (
-                <>
-                  복잡한 챗봇 조립 없이,
-                  <br />
-                  <span className="text-[#16a34a]">24시간 예약·결제 AI</span>를
-                  <br />
-                  Top 3 절반 가격으로.
-                </>
-              ) : (
-                <>
-                  Done-For-You 24/7{' '}
-                  <span className="text-[#16a34a]">WhatsApp AI Booking</span>
-                  <br />
-                  at Half the Price of Top 3 Tools.
-                </>
-              )}
-            </h1>
+              <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-black text-slate-950 tracking-tight leading-[1.28] mb-6 break-keep">
+                {isKo ? (
+                  <>
+                    <span className="block">모든 왓츠앱 문의를</span>
+                    <span className="block text-[#16a34a] mt-1">확정된 예약과 매출로.</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="block">Turn Every WhatsApp Chat</span>
+                    <span className="block text-[#16a34a] mt-1">Into a Confirmed Booking.</span>
+                  </>
+                )}
+              </h1>
 
-            <p className="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed break-keep">
-              {isKo
-                ? '메뉴판 사진만 보내주시면 24시간 안에 다국어 AI 예약 봇 + 구글 시트 연동 공식 웹사이트까지 완성해 드립니다. 손님이 자정에 물어도 1초 만에 예약과 DuitNow 예약금을 확정합니다.'
-                : 'No complicated DIY flow builders. Send us your price list and we launch your multilingual WhatsApp AI receptionist + Google-Sheets synced shop website in 24 hours.'}
-            </p>
+              <p className="text-base sm:text-lg text-slate-600 leading-[1.7] mb-8 max-w-xl break-keep">
+                {isKo
+                  ? '24시간 AI 매니저가 1초 만에 다국어로 응대하고, 스태프 달력 예약과 DuitNow 예약금 확인, 구글 시트 연동 공식 홈페이지까지 한 번에 자동화합니다.'
+                  : 'Your 24/7 WhatsApp AI receptionist answers FAQs in 1 second, books staff calendars, verifies DuitNow deposits, and syncs live with your Google-Sheets shop website.'}
+              </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href="/solutions"
-                onClick={(e) => go(e, '/solutions')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-emerald-500 text-slate-950 font-extrabold px-8 py-4 rounded-full text-base shadow-lg shadow-[#25D366]/25 transition"
-              >
-                <MessageSquare className="w-5 h-5" />
-                {isKo ? '실시간 AI 왓츠앱 체험해 보기' : 'Try Live Interactive AI Demo'}
-              </a>
-              <a
-                href="/salon-demo"
-                onClick={(e) => go(e, '/salon-demo')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-bold px-8 py-4 rounded-full text-base border border-slate-300 shadow-sm transition"
-              >
-                <Globe className="w-5 h-5 text-emerald-600" />
-                {isKo ? '구글 시트 연동 미용실 샘플 보기' : 'View Live Shop Website Sample'}
-              </a>
-            </div>
+              {/* 3 Concrete Advantages */}
+              <ul className="space-y-3 mb-9 text-sm sm:text-[15px] font-semibold text-slate-700">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] shrink-0 mt-0.5" />
+                  <span>
+                    {isKo
+                      ? '디자이너·시술시간 자동 계산으로 중복 예약 및 노쇼 80% 차단'
+                      : 'Staff & duration-aware booking with DuitNow deposits to cut no-shows by 80%'}
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] shrink-0 mt-0.5" />
+                  <span>
+                    {isKo
+                      ? '복잡한 챗봇 조립 0% — 메뉴판만 보내주시면 24시간 내 완벽 세팅'
+                      : 'Zero DIY flow builders — send your price list and go live in 24 hours'}
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-5 h-5 text-[#16a34a] shrink-0 mt-0.5" />
+                  <span>
+                    {isKo
+                      ? '구글 시트 1개로 공식 매장 홈페이지 + 왓츠앱 AI 가격표 동시 관리'
+                      : 'Update one Google Sheet to sync both your shop website and WhatsApp AI'}
+                  </span>
+                </li>
+              </ul>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-slate-500">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#16a34a]" />
-                {isKo ? '15일 무료 체험' : '15-Day Free Trial'}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#16a34a]" />
-                {isKo ? '메타 공식 API (정지 위험 0%)' : 'Official Meta Cloud API (0% Ban Risk)'}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#16a34a]" />
-                {isKo ? '약정·위약금 0원' : 'Cancel Anytime, Zero Lock-in'}
-              </span>
-            </div>
-          </div>
-
-          {/* Ecosystem Integration Trust Bar */}
-          <div className="mt-16 pt-10 border-t border-slate-200/80">
-            <p className="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-6">
-              {isKo ? '검증된 글로벌 공식 인프라와 완벽 연동' : 'Powered by Official Enterprise Infrastructure'}
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-center text-center">
-              {[
-                'Meta WhatsApp Cloud API',
-                'Google Gemini AI',
-                'Google Calendar Sync',
-                'Google Sheets CMS',
-                'DuitNow QR / FPX',
-                'Stripe & Google Maps',
-              ].map((item) => (
-                <div
-                  key={item}
-                  className="bg-white border border-slate-200/80 rounded-2xl py-3 px-3 text-xs font-extrabold text-slate-700 shadow-sm"
+              {/* CTAs */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <a
+                  href="/solutions"
+                  onClick={(e) => go(e, '/solutions')}
+                  className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-emerald-500 text-slate-950 font-extrabold px-7 py-4 rounded-full text-sm sm:text-base shadow-lg shadow-[#25D366]/25 transition"
                 >
-                  {item}
+                  <MessageSquare className="w-5 h-5" />
+                  {isKo ? '실시간 AI 왓츠앱 체험하기' : 'Try Interactive AI Demo'}
+                </a>
+                <a
+                  href="/contact"
+                  onClick={(e) => go(e, '/contact')}
+                  className="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold px-7 py-4 rounded-full text-sm sm:text-base shadow-sm transition"
+                >
+                  {isKo ? '15일 무료 체험 신청' : 'Start 15-Day Free Trial'}
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+
+            {/* RIGHT COLUMN: Visual WhatsApp Product Preview Card */}
+            <div className="lg:col-span-6 relative">
+              <div className="bg-[#0b141a] rounded-3xl border border-slate-800 shadow-2xl overflow-hidden">
+                {/* Mock WhatsApp Header */}
+                <div className="bg-[#202c33] px-5 py-3.5 flex items-center justify-between border-b border-slate-700/60">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-[#25D366] text-slate-950 font-black flex items-center justify-center text-sm">
+                      AI
+                    </div>
+                    <div>
+                      <div className="text-white font-bold text-sm flex items-center gap-1.5">
+                        Lumi Hair Studio · KL
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#25D366]" />
+                      </div>
+                      <div className="text-xs text-emerald-400">Online 24/7 · Replies in 0.8s</div>
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                    LIVE AI
+                  </span>
                 </div>
-              ))}
+
+                {/* Mock Chat Conversation */}
+                <div className="p-5 space-y-3.5 bg-[radial-gradient(#1f2c34_1px,transparent_1px)] [background-size:18px_18px]">
+                  <div className="flex justify-end">
+                    <div className="bg-[#005c4b] text-white text-xs sm:text-sm px-4 py-2.5 rounded-2xl rounded-tr-sm max-w-[82%] leading-relaxed shadow">
+                      {isKo
+                        ? '안녕하세요! 내일 오후 3시 제니 쌤 펌 예약 가능할까요? 가격은 얼마예요?'
+                        : 'Hi! Can I book Korean Perm with Jenny tomorrow at 3 PM? How much is it?'}
+                      <div className="text-[10px] text-emerald-200/70 text-right mt-1">11:42 PM</div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-start">
+                    <div className="bg-[#202c33] text-slate-100 text-xs sm:text-sm px-4 py-3 rounded-2xl rounded-tl-sm max-w-[88%] leading-relaxed border border-slate-700/60 shadow">
+                      <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 mb-1.5">
+                        ⚡ 0.8s AI Auto-Reply
+                      </span>
+                      <div>
+                        {isKo
+                          ? '네, 내일 오후 3시 제니 쌤(3시간) 예약 가능합니다! 💇‍♀️\n한국식 C컬펌은 RM 320입니다.\n\n예약 확정을 위해 DuitNow 예약금 RM 30 입금 후 영수증을 보내주세요!'
+                          : 'Yes! Jenny is available tomorrow at 3:00 PM (3 hrs) 💇‍♀️\nKorean C-Curl Perm is RM 320.\n\nPlease send the RM 30 DuitNow deposit receipt here to lock in your slot!'}
+                      </div>
+                      <div className="text-[10px] text-slate-400 text-right mt-1">11:42 PM</div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end">
+                    <div className="bg-[#005c4b] text-white text-xs sm:text-sm px-4 py-2.5 rounded-2xl rounded-tr-sm max-w-[80%] shadow">
+                      {isKo ? '🧾 [DuitNow_영수증.jpg] 방금 입금했어요!' : '🧾 [DuitNow_Receipt.jpg] Just transferred RM 30!'}
+                      <div className="text-[10px] text-emerald-200/70 text-right mt-1">11:43 PM</div>
+                    </div>
+                  </div>
+
+                  {/* Live Outcome Notification Banner */}
+                  <div className="bg-emerald-500/15 border border-[#25D366]/60 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-[#25D366] text-slate-950 flex items-center justify-center shrink-0">
+                        <Calendar className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <div className="text-xs font-extrabold text-white">
+                          {isKo ? '구글 캘린더 예약 확정 + 영수증 AI 확인 완료' : 'Calendar Booked + AI Verified RM 30 Deposit'}
+                        </div>
+                        <div className="text-[11px] text-emerald-300">
+                          {isKo
+                            ? '내일 3:00 PM · 제니 쌤 · 예상 매출 RM 320 확보'
+                            : 'Tomorrow 3:00 PM · Jenny · RM 320 Revenue Locked'}
+                        </div>
+                      </div>
+                    </div>
+                    <span className="text-xs font-black text-[#25D366] shrink-0">✓ DONE</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Why Done-For-You Beats Top 3 DIY Tools */}
-      <section className="py-20 bg-white border-y border-slate-200/70">
+      {/* 2. CONCRETE METRICS & OFFICIAL INFRASTRUCTURE BAR */}
+      <section className="bg-slate-950 text-white py-10 border-y border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+            <div>
+              <div className="text-3xl sm:text-4xl font-black text-[#25D366] mb-1">0.8s</div>
+              <div className="text-xs sm:text-sm text-slate-300 font-medium">
+                {isKo ? '평균 AI 첫 응답 속도' : 'Average AI Response Time'}
+              </div>
+            </div>
+            <div>
+              <div className="text-3xl sm:text-4xl font-black text-[#25D366] mb-1">80%↓</div>
+              <div className="text-xs sm:text-sm text-slate-300 font-medium">
+                {isKo ? '예약금·알림으로 노쇼 감소' : 'Drop in Costly No-Shows'}
+              </div>
+            </div>
+            <div>
+              <div className="text-3xl sm:text-4xl font-black text-[#25D366] mb-1">24 / 7</div>
+              <div className="text-xs sm:text-sm text-slate-300 font-medium">
+                {isKo ? '영·말·중·한 4개 국어 무휴 응대' : 'EN · BM · CN · KR Coverage'}
+              </div>
+            </div>
+            <div>
+              <div className="text-3xl sm:text-4xl font-black text-[#25D366] mb-1">100%</div>
+              <div className="text-xs sm:text-sm text-slate-300 font-medium">
+                {isKo ? '공식 Meta Cloud API (차단 0%)' : 'Official Meta Cloud API'}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. BEFORE VS AFTER: Clear Advantages of Choosing Click 'n GO */}
+      <section className="py-20 bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <h2 className="text-3xl lg:text-4xl font-black text-slate-950 mb-4 break-keep">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs border border-emerald-200 mb-3">
+              {isKo ? "Click 'n GO 도입 효과" : "The Click 'n GO Advantage"}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-950 leading-[1.3] mb-4 break-keep">
               {isKo
-                ? '비싼 툴 사놓고 설정 못 해서 방치하지 마세요'
-                : 'Why Local Owners Switch from Complex Enterprise Tools'}
+                ? '클릭앤고를 선택하면 사장님의 하루가 이렇게 바뀝니다'
+                : 'What Changes the Day You Switch to Click \'n GO'}
             </h2>
-            <p className="text-slate-600 break-keep">
-              {isKo
-                ? 'Wati, SleekFlow, Respond.io는 훌륭하지만 대기업 마케터용입니다. 바쁜 매장 사장님께는 우리가 딱 맞습니다.'
-                : 'Wati, SleekFlow & Respond.io are built for corporate teams with IT staff. Click \'n GO is built for busy local owners.'}
-            </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200/80">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
-                <Zap className="w-6 h-6" />
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Before */}
+            <div className="rounded-3xl p-8 bg-rose-50/60 border border-rose-200/80">
+              <div className="flex items-center gap-2.5 mb-6">
+                <XCircle className="w-7 h-7 text-rose-500" />
+                <h3 className="text-xl font-black text-rose-950">
+                  {isKo ? '도입 전 (수동 응대의 고통)' : 'Without Click \'n GO'}
+                </h3>
               </div>
-              <h3 className="text-xl font-bold mb-3">
-                {isKo ? '1. 24시간 세팅 대행 (Done-For-You)' : '1. Done-For-You in 24 Hours'}
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                {isKo
-                  ? '복잡한 노코드 챗봇 블록을 직접 조립할 필요가 없습니다. 메뉴판과 영업시간만 보내주시면 저희가 완벽히 세팅해 드립니다.'
-                  : 'Skip confusing drag-and-drop flow builders. Send your menu and hours — we configure your entire AI assistant for you.'}
-              </p>
+              <ul className="space-y-4 text-sm text-rose-900/90 leading-relaxed">
+                <li className="flex items-start gap-3">
+                  <span className="font-black text-rose-500 mt-0.5">✕</span>
+                  <span>
+                    {isKo
+                      ? '시술·운전·수면 중 답장이 10분만 늦어져도 손님은 경쟁 가게로 이탈합니다.'
+                      : 'Delayed replies while busy with clients send hot leads straight to competitors.'}
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="font-black text-rose-500 mt-0.5">✕</span>
+                  <span>
+                    {isKo
+                      ? '예약금 없이 3시간 펌·시술 예약만 잡아놨다가 노쇼로 RM 300+ 손실이 발생합니다.'
+                      : 'Unpaid 3-hour bookings turn into costly no-shows with empty chairs.'}
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="font-black text-rose-500 mt-0.5">✕</span>
+                  <span>
+                    {isKo
+                      ? '밤 11시 퇴근 후에도 "얼마예요? 주차 되나요?" 똑같은 질문에 답하느라 쉬지 못합니다.'
+                      : 'Spending every night answering repetitive pricing and location questions.'}
+                  </span>
+                </li>
+              </ul>
             </div>
 
-            <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200/80">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
-                <FileSpreadsheet className="w-6 h-6" />
+            {/* After */}
+            <div className="rounded-3xl p-8 bg-emerald-50/70 border border-emerald-200">
+              <div className="flex items-center gap-2.5 mb-6">
+                <CheckCircle2 className="w-7 h-7 text-[#16a34a]" />
+                <h3 className="text-xl font-black text-emerald-950">
+                  {isKo ? "Click 'n GO 도입 후 (완전 자동화)" : "With Click 'n GO"}
+                </h3>
               </div>
-              <h3 className="text-xl font-bold mb-3">
-                {isKo ? '2. 구글 시트 1개로 홈페이지+AI 동시 관리' : '2. One Google Sheet Runs Both Web & AI'}
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                {isKo
-                  ? '어려운 관리자 사이트 대신 구글 엑셀에서 가격·사진·디자이너만 수정하면, 가게 홈페이지와 왓츠앱 AI 답변이 동시에 바뀝니다.'
-                  : 'Edit prices, staff, or promos inside a simple Google Sheet — your shop website AND your WhatsApp AI update together automatically.'}
-              </p>
-            </div>
-
-            <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200/80">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">
-                {isKo ? '3. Top 3 대비 절반 가격, 숨은 마진 0%' : '3. Half the Cost, Zero Hidden Markups'}
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                {isKo
-                  ? '월 RM 149부터 시작하며 손님 문의 응대(24시간 내)는 메타 요금 0원입니다. 추가 발신 문자도 메타 공식 실비 그대로 투명하게 청구됩니다.'
-                  : 'Starts at RM 149/mo. All inbound customer replies within 24h cost RM 0 in Meta fees, with 0% markup on outbound reminders.'}
-              </p>
+              <ul className="space-y-4 text-sm text-emerald-950/90 leading-relaxed">
+                <li className="flex items-start gap-3">
+                  <span className="font-black text-[#16a34a] mt-0.5">✓</span>
+                  <span>
+                    {isKo
+                      ? '새벽 2시 문의도 0.8초 만에 다국어로 답하고 스태프 달력에 빈 시간을 정확히 예약합니다.'
+                      : 'Instant 0.8s replies 24/7 that check real staff schedules and lock bookings.'}
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="font-black text-[#16a34a] mt-0.5">✓</span>
+                  <span>
+                    {isKo
+                      ? 'DuitNow 예약금 영수증을 AI가 자동 판독하고, 방문 하루 전 알림으로 노쇼를 막습니다.'
+                      : 'AI verifies DuitNow deposit screenshots and sends 24h reminders automatically.'}
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="font-black text-[#16a34a] mt-0.5">✓</span>
+                  <span>
+                    {isKo
+                      ? '매일 밤 9시 오늘의 확정 예약·예상 매출 보고서만 확인하고 편하게 주무세요.'
+                      : 'Review your nightly 9 PM booking & revenue briefing and click \'n go to bed.'}
+                  </span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. How It Works (3 Steps) */}
+      {/* 4. WHAT WE DELIVER: 4 Core Service Pillars */}
       <section className="py-20 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <h2 className="text-3xl lg:text-4xl font-black text-slate-950 mb-3">
-              {isKo ? '딱 3단계면 내일부터 AI가 출근합니다' : 'Go Live in 3 Simple Steps'}
+            <span className="inline-block px-3.5 py-1 rounded-full bg-white text-emerald-700 font-bold text-xs border border-slate-200 mb-3">
+              {isKo ? '제공 서비스 한눈에 보기' : 'What We Deliver'}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-950 leading-[1.3] mb-4 break-keep">
+              {isKo
+                ? '매장 자동화에 필요한 4가지를 하나로 제공합니다'
+                : 'Four Pillars of Effortless Local Automation'}
             </h2>
-            <p className="text-slate-600">
-              {isKo ? '개발 지식 0%여도 전혀 문제없습니다.' : 'Zero coding or technical knowledge required.'}
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: MessageSquare,
+                titleEn: '24/7 AI Receptionist',
+                titleKo: '24시간 AI 예약·상담원',
+                descEn: 'Answers pricing, location, and duration FAQs in EN/BM/CN/KR and books staff calendars without overlap.',
+                descKo: '가격·위치·소요시간을 4개 국어로 응대하고 디자이너별 휴무일을 계산해 중복 없이 예약합니다.',
+              },
+              {
+                icon: CreditCard,
+                titleEn: 'DuitNow & AI Receipt Check',
+                titleKo: '예약금 & 영수증 AI 판독',
+                descEn: 'Sends your DuitNow QR automatically and reads customer transfer screenshots to confirm deposits.',
+                descKo: '예약 시 DuitNow QR을 발송하고, 손님이 올린 이체 영수증 사진을 AI가 읽어 자동 확정합니다.',
+              },
+              {
+                icon: FileSpreadsheet,
+                titleEn: 'Google-Sheets Shop Website',
+                titleKo: '구글 시트 연동 공식 웹',
+                descEn: 'Showcase stylists, style photos, and prices visually. Edit one Google Sheet to sync both web and AI.',
+                descKo: '디자이너 소개와 스타일 사진을 깔끔하게 보여주고, 구글 엑셀 1개로 홈페이지와 AI를 동시 수정합니다.',
+              },
+              {
+                icon: Database,
+                titleEn: 'Lead Sheet & Repeat Visits',
+                titleKo: '단골 리드 장부 & 리뷰 유도',
+                descEn: 'Logs every customer into your private sheet, boosts 5-star Google reviews, and automates birthday promos.',
+                descKo: '손님 이력을 사장님 전용 시트에 자동 축적하고, 구글 5점 리뷰 요청과 생일 쿠폰을 자동화합니다.',
+              },
+            ].map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={idx}
+                  className="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-emerald-300 transition"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#16a34a] flex items-center justify-center mb-5 border border-emerald-100">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-lg font-extrabold text-slate-950 mb-2.5 leading-snug">
+                    {isKo ? item.titleKo : item.titleEn}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {isKo ? item.descKo : item.descEn}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="text-center mt-10 flex flex-wrap justify-center gap-4">
+            <a
+              href="/features"
+              onClick={(e) => go(e, '/features')}
+              className="inline-flex items-center gap-2 text-sm font-extrabold text-emerald-700 hover:text-emerald-800 bg-white border border-emerald-200 px-5 py-2.5 rounded-full shadow-sm"
+            >
+              {isKo ? '9대 핵심 기능 자세히 보기' : 'Explore All 9 Features'}
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href="/salon-demo"
+              onClick={(e) => go(e, '/salon-demo')}
+              className="inline-flex items-center gap-2 text-sm font-extrabold text-slate-800 hover:text-emerald-700 bg-white border border-slate-200 px-5 py-2.5 rounded-full shadow-sm"
+            >
+              <Globe className="w-4 h-4 text-emerald-600" />
+              {isKo ? '구글 시트 연동 미용실 샘플 보기' : 'View Live Hair Salon Website Sample'}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. 8 TARGET INDUSTRIES + 3-STEP DONE-FOR-YOU ONBOARDING */}
+      <section className="py-20 bg-white border-y border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-950 leading-[1.3] mb-3 break-keep">
+              {isKo ? '8대 핵심 서비스 업종에 최적화되어 있습니다' : 'Tailored for 8 High-Growth Service Industries'}
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base">
+              {isKo
+                ? '업종별 사전 학습 템플릿 덕분에 메뉴판만 보내주시면 24시간 내에 바로 오픈됩니다.'
+                : 'Pre-trained industry templates let us launch your custom AI receptionist in 24 hours.'}
             </p>
           </div>
 
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-16">
+            {EIGHT_INDUSTRIES.map((ind) => (
+              <a
+                key={ind.id}
+                href="/solutions"
+                onClick={(e) => go(e, '/solutions')}
+                className="bg-slate-50 hover:bg-emerald-50/70 border border-slate-200/80 hover:border-emerald-300 rounded-2xl p-5 text-center transition group"
+              >
+                <div className="text-3xl mb-2">{ind.emoji}</div>
+                <div className="font-extrabold text-sm text-slate-900 group-hover:text-emerald-800">
+                  {isKo ? ind.titleKo : ind.titleEn}
+                </div>
+              </a>
+            ))}
+          </div>
+
+          {/* 3-Step Done-For-You Bar */}
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
                 step: '01',
-                titleEn: 'Share Your Price List & Hours',
+                titleEn: 'Send Your Price List & Hours',
                 titleKo: '메뉴판·영업시간 전달',
-                descEn: 'Send your service menu photo, staff schedule, and DuitNow QR via WhatsApp.',
+                descEn: 'Simply share your service menu photo, staff off-days, and DuitNow QR on WhatsApp.',
                 descKo: '가게 가격표 사진, 스태프 휴무일, DuitNow QR만 왓츠앱으로 보내주세요.',
               },
               {
                 step: '02',
-                titleEn: '24-Hour AI & Sheet Setup',
-                titleKo: '24시간 내 AI + 시트 세팅 완료',
-                descEn: 'We build your custom AI receptionist, link your Google Calendar, and optionally launch your shop website.',
-                descKo: '저희가 맞춤 AI 봇, 구글 캘린더, (선택 시) 구글 시트 연동 공식 홈페이지까지 세팅해 드립니다.',
+                titleEn: '24-Hour Done-For-You Setup',
+                titleKo: '24시간 내 전담 세팅 완료',
+                descEn: 'Our team configures your AI assistant, Google Calendar sync, and optional shop website.',
+                descKo: '복잡한 설정 없이 저희가 AI 봇, 구글 달력, (선택 시) 공식 홈페이지까지 완벽 세팅합니다.',
               },
               {
                 step: '03',
-                titleEn: '15-Day Free Trial & Scale',
+                titleEn: '15-Day Risk-Free Live Trial',
                 titleKo: '15일 무료 체험 후 결정',
-                descEn: 'Test it live with real customers. Keep it only when you see bookings & deposits rolling in automatically.',
-                descKo: '실제 손님들과 15일간 써보시고, 예약과 예약금이 자동으로 쌓이는 걸 확인한 뒤 구독하세요.',
+                descEn: 'Experience real automated bookings and verified deposits with zero lock-in contracts.',
+                descKo: '실제 손님 예약과 예약금이 자동으로 쌓이는 걸 15일간 확인한 뒤 구독을 결정하세요.',
               },
             ].map((item) => (
-              <div key={item.step} className="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm relative">
-                <div className="text-5xl font-black text-emerald-100 mb-4">{item.step}</div>
+              <div key={item.step} className="bg-slate-50 rounded-3xl p-7 border border-slate-200/80">
+                <div className="text-4xl font-black text-emerald-200 mb-3">{item.step}</div>
                 <h3 className="text-lg font-extrabold text-slate-900 mb-2">
                   {isKo ? item.titleKo : item.titleEn}
                 </h3>
@@ -242,7 +476,7 @@ export function HomePage({ lang, navigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. Interactive ROI Calculator (Inspired by Wati) */}
+      {/* 6. INTERACTIVE ROI CALCULATOR + CTA */}
       <section className="py-20 bg-slate-900 text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-slate-800/80 border border-slate-700 rounded-3xl p-8 lg:p-12 grid lg:grid-cols-2 gap-10 items-center">
@@ -251,13 +485,13 @@ export function HomePage({ lang, navigate }: HomePageProps) {
                 <Calculator className="w-3.5 h-3.5" />
                 {isKo ? '노쇼 방지 수익 계산기' : 'Interactive ROI Calculator'}
               </div>
-              <h2 className="text-3xl font-black mb-3 break-keep">
-                {isKo ? '한 달에 손님 몇 명만 더 잡아도 본전일까요?' : 'How Fast Does Click \'n GO Pay for Itself?'}
+              <h2 className="text-3xl font-black leading-[1.3] mb-3 break-keep">
+                {isKo ? '한 달에 손님 몇 명만 더 잡아도 본전일까요?' : 'See How Fast Automation Pays for Itself'}
               </h2>
-              <p className="text-slate-300 text-sm mb-8">
+              <p className="text-slate-300 text-sm leading-relaxed mb-8">
                 {isKo
-                  ? '막대기를 움직여 사장님 매장의 평균 단가와 매달 놓치는 예약/노쇼 건수를 넣어보세요.'
-                  : 'Slide to estimate how much lost revenue you recover every month by preventing no-shows and late-night missed chats.'}
+                  ? '매장의 평균 객단가와 매달 놓치는 예약·노쇼 건수를 움직여 예상 추가 매출을 확인해 보세요.'
+                  : 'Adjust your average ticket and monthly missed bookings or no-shows to estimate recovered revenue.'}
               </p>
 
               <div className="space-y-6">
@@ -303,26 +537,26 @@ export function HomePage({ lang, navigate }: HomePageProps) {
               </div>
               <div className="text-sm text-slate-300 mb-6">
                 {isKo
-                  ? `Pro 플랜(RM 249)을 빼도 매달 순이익 `
-                  : `Net monthly gain after Pro Plan (RM 249): `}
+                  ? 'Pro 플랜(RM 249)을 빼도 매달 순이익 '
+                  : 'Net monthly gain after Pro Plan (RM 249): '}
                 <strong className="text-white">
                   {netGain >= 0 ? `+RM ${netGain.toLocaleString()}` : `-RM ${Math.abs(netGain)}`}
                 </strong>
               </div>
               <div className="flex flex-col gap-3">
                 <a
-                  href="/compare"
-                  onClick={(e) => go(e, '/compare')}
+                  href="/contact"
+                  onClick={(e) => go(e, '/contact')}
                   className="w-full py-3.5 rounded-xl bg-[#25D366] hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition"
                 >
-                  {isKo ? 'Top 3 경쟁사 가격과 직접 비교하기 →' : 'Compare Prices vs Wati & SleekFlow →'}
+                  {isKo ? '15일 무료 체험 신청하기 →' : 'Start 15-Day Free Trial →'}
                 </a>
                 <a
                   href="/pricing"
                   onClick={(e) => go(e, '/pricing')}
                   className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition"
                 >
-                  {isKo ? '요금제 자세히 보기' : 'View Full Pricing Plans'}
+                  {isKo ? '투명한 요금제 보기' : 'View Transparent Pricing'}
                 </a>
               </div>
             </div>
