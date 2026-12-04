@@ -19,7 +19,7 @@ export function Layout({ currentPath, navigate, lang, setLang, children }: Layou
     { path: '/features', labelEn: 'Features & Website', labelKo: '기능 · 웹사이트' },
     { path: '/compare', labelEn: 'Compare', labelKo: '타사 비교' },
     { path: '/pricing', labelEn: 'Pricing', labelKo: '요금제' },
-    { path: '/salon-demo', labelEn: 'Live Shop Sample', labelKo: '미용실 샘플 웹' },
+    { path: '/salon-demo', labelEn: 'Live Shop Samples', labelKo: '샘플 웹사이트' },
   ];
 
   const handleNav = (e: React.MouseEvent, path: RoutePath) => {
