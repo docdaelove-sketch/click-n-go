@@ -17,6 +17,7 @@ import {
   Database,
 } from 'lucide-react';
 import { EIGHT_INDUSTRIES, Lang, RoutePath } from './data';
+import { RevenueLeakDiagnostic } from '../components/ui/revenue-leak-diagnostic';
 
 interface HomePageProps {
   lang: Lang;
@@ -25,11 +26,6 @@ interface HomePageProps {
 
 export function HomePage({ lang, navigate }: HomePageProps) {
   const isKo = lang === 'ko';
-  const [noShowsPerMonth, setNoShowsPerMonth] = useState(4);
-  const [avgTicketRM, setAvgTicketRM] = useState(250);
-  const savedPerMonth = noShowsPerMonth * avgTicketRM;
-  const netGain = savedPerMonth - 249;
-
   const go = (e: React.MouseEvent, p: RoutePath) => {
     e.preventDefault();
     navigate(p);
@@ -476,93 +472,8 @@ export function HomePage({ lang, navigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 6. INTERACTIVE ROI CALCULATOR + CTA */}
-      <section className="py-20 bg-slate-900 text-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-slate-800/80 border border-slate-700 rounded-3xl p-8 lg:p-12 grid lg:grid-cols-2 gap-10 items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 rounded-full mb-4">
-                <Calculator className="w-3.5 h-3.5" />
-                {isKo ? '노쇼 방지 수익 계산기' : 'Interactive ROI Calculator'}
-              </div>
-              <h2 className="text-3xl font-black leading-[1.3] mb-3 break-keep">
-                {isKo ? '한 달에 손님 몇 명만 더 잡아도 본전일까요?' : 'See How Fast Automation Pays for Itself'}
-              </h2>
-              <p className="text-slate-300 text-sm leading-relaxed mb-8">
-                {isKo
-                  ? '매장의 평균 객단가와 매달 놓치는 예약·노쇼 건수를 움직여 예상 추가 매출을 확인해 보세요.'
-                  : 'Adjust your average ticket and monthly missed bookings or no-shows to estimate recovered revenue.'}
-              </p>
-
-              <div className="space-y-6">
-                <div>
-                  <div className="flex justify-between text-sm font-bold mb-2">
-                    <span>{isKo ? '매달 막는 노쇼 / 놓친 예약 수' : 'Recovered Bookings / No-Shows per Month'}</span>
-                    <span className="text-[#25D366]">{noShowsPerMonth} {isKo ? '건' : 'bookings'}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min={1}
-                    max={25}
-                    value={noShowsPerMonth}
-                    onChange={(e) => setNoShowsPerMonth(Number(e.target.value))}
-                    className="w-full accent-[#25D366] cursor-pointer"
-                  />
-                </div>
-
-                <div>
-                  <div className="flex justify-between text-sm font-bold mb-2">
-                    <span>{isKo ? '손님 1명당 평균 결제 금액' : 'Average Ticket Value (RM)'}</span>
-                    <span className="text-[#25D366]">RM {avgTicketRM}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min={80}
-                    max={800}
-                    step={20}
-                    value={avgTicketRM}
-                    onChange={(e) => setAvgTicketRM(Number(e.target.value))}
-                    className="w-full accent-[#25D366] cursor-pointer"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-slate-950/90 border border-emerald-500/30 rounded-3xl p-8 text-center">
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                {isKo ? '매달 되찾는 예상 매출' : 'Estimated Monthly Recovered Revenue'}
-              </div>
-              <div className="text-5xl font-black text-[#25D366] mb-3">
-                RM {savedPerMonth.toLocaleString()}
-              </div>
-              <div className="text-sm text-slate-300 mb-6">
-                {isKo
-                  ? 'Pro 플랜(RM 249)을 빼도 매달 순이익 '
-                  : 'Net monthly gain after Pro Plan (RM 249): '}
-                <strong className="text-white">
-                  {netGain >= 0 ? `+RM ${netGain.toLocaleString()}` : `-RM ${Math.abs(netGain)}`}
-                </strong>
-              </div>
-              <div className="flex flex-col gap-3">
-                <a
-                  href="/contact"
-                  onClick={(e) => go(e, '/contact')}
-                  className="w-full py-3.5 rounded-xl bg-[#25D366] hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition"
-                >
-                  {isKo ? '15일 무료 체험 신청하기 →' : 'Start 15-Day Free Trial →'}
-                </a>
-                <a
-                  href="/pricing"
-                  onClick={(e) => go(e, '/pricing')}
-                  className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition"
-                >
-                  {isKo ? '투명한 요금제 보기' : 'View Transparent Pricing'}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 6. HIDDEN REVENUE LEAK DIAGNOSTIC */}
+      <RevenueLeakDiagnostic lang={lang} navigate={navigate} />
     </div>
   );
 }
