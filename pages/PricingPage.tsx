@@ -1,257 +1,166 @@
 import React, { useState } from 'react';
-import { Check, Globe, ChevronDown, ShieldCheck, ArrowRight } from 'lucide-react';
-import { PRICING_TIERS, FAQ_ITEMS, Lang, RoutePath } from './data';
+import { Check } from 'lucide-react';
+import { FAQ_ITEMS, Lang, PRICING_TIERS, RoutePath, WEBSITE_ADDON_RM } from './data';
+import { t } from './i18n';
+import { NavLink, PageIntro } from '../components/site/ui';
 
-interface PricingPageProps {
-  lang: Lang;
-  navigate: (path: RoutePath) => void;
-}
+const C = {
+  title: { en: 'Simple monthly plans in ringgit', ms: 'Pelan bulanan mudah dalam ringgit', zh: '简单的令吉月费方案', ko: '링깃 기준의 간단한 월 요금제' },
+  lead: {
+    en: 'Every plan includes setup by our team and a 15-day free trial. No contract.',
+    ms: 'Setiap pelan termasuk penyediaan oleh pasukan kami dan percubaan percuma 15 hari. Tiada kontrak.',
+    zh: '所有方案都包含由我们团队设置，以及15天免费试用。不绑约。',
+    ko: '모든 요금제에 세팅 대행과 15일 무료 체험이 포함됩니다. 약정은 없습니다.',
+  },
+  monthly: { en: 'Monthly', ms: 'Bulanan', zh: '月付', ko: '월간 결제' },
+  yearly: { en: 'Yearly (save about 20%)', ms: 'Tahunan (jimat kira-kira 20%)', zh: '年付（约省20%）', ko: '연간 결제 (약 20% 할인)' },
+  website: { en: 'Add a shop website (+RM 100/mo)', ms: 'Tambah laman web kedai (+RM 100/bln)', zh: '加购商店网站（每月 +RM 100）', ko: '매장 홈페이지 추가 (월 +RM 100)' },
+  perMonth: { en: '/month', ms: '/bulan', zh: '/月', ko: '/월' },
+  billedYearly: { en: 'billed yearly', ms: 'dibil setahun sekali', zh: '按年计费', ko: '연간 결제 기준' },
+  recommended: { en: 'Recommended for most shops', ms: 'Disyorkan untuk kebanyakan kedai', zh: '多数商家的推荐选择', ko: '대부분 매장에 추천' },
+  websiteIncluded: { en: 'Shop website included', ms: 'Laman web kedai termasuk', zh: '已含商店网站', ko: '매장 홈페이지 포함' },
+  websiteAdded: { en: 'Includes shop website', ms: 'Termasuk laman web kedai', zh: '含商店网站', ko: '홈페이지 포함 가격' },
+  start: { en: 'Start free trial', ms: 'Mula percubaan percuma', zh: '开始免费试用', ko: '무료 체험 시작' },
+  metaTitle: { en: "Meta's message fees", ms: 'Caj mesej Meta', zh: 'Meta 讯息费用', ko: 'Meta 메시지 요금' },
+  metaBody: {
+    en: 'WhatsApp is run by Meta, and Meta charges businesses for some messages. Replies to customers who message you first are currently free. Messages your shop starts are charged per message by Meta, billed to your own Meta account, with nothing added by us.',
+    ms: 'WhatsApp dikendalikan oleh Meta, dan Meta mengenakan caj untuk sesetengah mesej perniagaan. Balasan kepada pelanggan yang menghubungi anda dahulu kini percuma. Mesej yang dimulakan oleh kedai anda dicaj setiap mesej oleh Meta ke akaun Meta anda sendiri, tanpa tambahan daripada kami.',
+    zh: 'WhatsApp 由 Meta 运营，Meta 会对部分企业讯息收费。客人先发讯息、您回复的对话目前免费。由您店里主动发出的讯息，Meta 按则收费，直接计入您自己的 Meta 账户，我们不加价。',
+    ko: 'WhatsApp은 Meta가 운영하며, 일부 기업 메시지에 요금을 받습니다. 손님이 먼저 보낸 메시지에 답하는 것은 현재 무료입니다. 매장이 먼저 보내는 메시지는 Meta가 건별로 사장님 Meta 계정에 직접 청구하며, 저희는 아무것도 붙이지 않습니다.',
+  },
+  metaReminder: { en: 'Booking reminder', ms: 'Peringatan tempahan', zh: '预约提醒', ko: '예약 알림' },
+  metaPromo: { en: 'Promotion', ms: 'Promosi', zh: '促销讯息', ko: '프로모션' },
+  metaEach: { en: 'about RM {x} each', ms: 'kira-kira RM {x} setiap satu', zh: '每则约 RM {x}', ko: '건당 약 RM {x}' },
+  metaNote: {
+    en: 'Malaysia rates published by Meta for October 2026. Meta sets these rates and can change them.',
+    ms: 'Kadar Malaysia yang diterbitkan oleh Meta untuk Oktober 2026. Kadar ini ditetapkan oleh Meta dan boleh berubah.',
+    zh: 'Meta 公布的2026年10月马来西亚费率。费率由 Meta 制定，可能调整。',
+    ko: 'Meta가 공개한 2026년 10월 말레이시아 요금입니다. 요금은 Meta가 정하며 바뀔 수 있습니다.',
+  },
+  faq: { en: 'Questions shop owners ask us', ms: 'Soalan daripada pemilik kedai', zh: '店主常问的问题', ko: '사장님들이 자주 묻는 질문' },
+  compare: { en: 'Compare with other WhatsApp tools', ms: 'Banding dengan alat WhatsApp lain', zh: '与其他 WhatsApp 工具比较', ko: '다른 WhatsApp 서비스와 비교' },
+};
 
-export function PricingPage({ lang, navigate }: PricingPageProps) {
-  const isKo = lang === 'ko';
-  const [annual, setAnnual] = useState(false);
-  const [selectedTier, setSelectedTier] = useState<string>('pro');
-  const [websiteAddons, setWebsiteAddons] = useState<Record<string, boolean>>({
-    starter: false,
-    pro: false,
-    scale: true,
-  });
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  const toggleWebsiteAddon = (e: React.MouseEvent, tierId: string) => {
-    e.stopPropagation();
-    if (tierId === 'scale') return;
-    setWebsiteAddons((prev) => ({ ...prev, [tierId]: !prev[tierId] }));
-    setSelectedTier(tierId);
-  };
+export function PricingPage({ lang, navigate }: { lang: Lang; navigate: (path: RoutePath) => void }) {
+  const [yearly, setYearly] = useState(false);
+  const [website, setWebsite] = useState(false);
 
   return (
-    <div>
-      {/* Header */}
-      <section className="bg-white pt-16 pb-12 border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs border border-emerald-200 mb-4">
-            {isKo ? '투명한 월 구독 · 15일 무료 체험' : 'Transparent Monthly Plans · 15-Day Free Trial'}
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-black text-slate-950 mb-4 tracking-tight">
-            {isKo ? '숨은 비용 0원, 투명한 월 구독 요금제' : 'Simple, Transparent Pricing in MYR'}
-          </h1>
-          <p className="text-slate-600 text-lg max-w-2xl mx-auto mb-8">
-            {isKo
-              ? '모든 플랜에 24시간 세팅 대행이 포함됩니다. 원하시면 +RM 100/월로 구글 시트 연동 공식 홈페이지도 추가하실 수 있습니다.'
-              : 'Every plan includes 24-hour Done-For-You setup. Add a Google-Sheets synced shop website for +RM 100/mo (or get it FREE in Scale).'}
-          </p>
+    <>
+      <PageIntro title={t(lang, C.title)} lead={t(lang, C.lead)} />
 
-          {/* Billing Toggle */}
-          <div className="inline-flex items-center gap-3 bg-slate-100 p-1.5 rounded-full border border-slate-200">
-            <button
-              onClick={() => setAnnual(false)}
-              className={`px-5 py-2 rounded-full text-sm font-bold transition ${
-                !annual ? 'bg-white text-slate-950 shadow-sm' : 'text-slate-600'
-              }`}
-            >
-              {isKo ? '월간 결제' : 'Monthly'}
-            </button>
-            <button
-              onClick={() => setAnnual(true)}
-              className={`px-5 py-2 rounded-full text-sm font-bold transition flex items-center gap-1.5 ${
-                annual ? 'bg-[#25D366] text-slate-950 shadow-sm' : 'text-slate-600'
-              }`}
-            >
-              {isKo ? '연간 결제' : 'Annual'}
-              <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-slate-950 text-white">
-                -20%
-              </span>
-            </button>
+      <section className="mx-auto max-w-6xl px-5 py-14">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div role="group" aria-label="Billing" className="inline-flex self-start rounded-full border border-line bg-white p-1">
+            {[false, true].map((y) => (
+              <button
+                key={String(y)}
+                type="button"
+                aria-pressed={yearly === y}
+                onClick={() => setYearly(y)}
+                className={`rounded-full px-4 py-2 text-sm font-semibold ${yearly === y ? 'bg-ink text-white' : 'text-ink-soft'}`}
+              >
+                {t(lang, y ? C.yearly : C.monthly)}
+              </button>
+            ))}
           </div>
+          <label className="inline-flex cursor-pointer items-center gap-3 text-[15px] font-semibold">
+            <input type="checkbox" checked={website} onChange={(e) => setWebsite(e.target.checked)} className="h-5 w-5 accent-pandan" />
+            {t(lang, C.website)}
+          </label>
         </div>
-      </section>
 
-      {/* 3 Plans */}
-      <section className="py-16 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-3 gap-8 items-stretch">
-            {PRICING_TIERS.map((tier) => {
-              const basePrice = annual ? tier.yearlyRM : tier.monthlyRM;
-              const hasWebsite = tier.id === 'scale' ? true : Boolean(websiteAddons[tier.id]);
-              const price = basePrice + (tier.id !== 'scale' && hasWebsite ? 100 : 0);
-              const isSelected = selectedTier === tier.id;
-              return (
-                <div
-                  key={tier.id}
-                  onClick={() => setSelectedTier(tier.id)}
-                  className={`rounded-3xl p-8 flex flex-col justify-between bg-white cursor-pointer relative transition-all duration-300 ${
-                    isSelected
-                      ? 'border-2 border-[#25D366] ring-4 ring-[#25D366]/20 shadow-[0_12px_40px_rgba(37,211,102,0.25)] scale-[1.03] z-10'
-                      : 'border border-slate-200 shadow-sm hover:-translate-y-1.5 hover:border-emerald-400 hover:shadow-[0_12px_30px_rgba(37,211,102,0.16)]'
+        <div className="mt-8 grid gap-6 lg:grid-cols-3">
+          {PRICING_TIERS.map((tier) => {
+            const base = yearly ? tier.yearlyRM : tier.monthlyRM;
+            const price = base + (website && !tier.websiteIncluded ? WEBSITE_ADDON_RM : 0);
+            return (
+              <article
+                key={tier.id}
+                className={`flex flex-col rounded-2xl bg-white p-7 ${tier.recommended ? 'border-2 border-ink' : 'border border-line'}`}
+              >
+                {tier.recommended && <div className="mb-3 self-start rounded-full bg-kaya px-3 py-1 text-xs font-bold">{t(lang, C.recommended)}</div>}
+                <h2 className="text-2xl font-extrabold">{tier.name}</h2>
+                <p className="mt-2 min-h-[3rem] text-ink-soft">{t(lang, tier.forWho)}</p>
+                <div className="mt-5 flex items-baseline gap-1">
+                  <span className="text-lg font-bold">RM</span>
+                  <span className="text-5xl font-extrabold tracking-[-0.03em]">{price}</span>
+                  <span className="text-ink-soft">{t(lang, C.perMonth)}</span>
+                </div>
+                <div className="mt-1 h-5 text-sm text-ink-soft">
+                  {[yearly ? t(lang, C.billedYearly) : '', tier.websiteIncluded ? t(lang, C.websiteIncluded) : website ? t(lang, C.websiteAdded) : '']
+                    .filter(Boolean)
+                    .join(', ')}
+                </div>
+                <ul className="mt-6 flex-1 space-y-3">
+                  {tier.features.map((f) => (
+                    <li key={f.en} className="flex gap-2.5 text-[15px]">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-pandan" strokeWidth={3} />
+                      {t(lang, f)}
+                    </li>
+                  ))}
+                </ul>
+                <NavLink
+                  to="/contact"
+                  navigate={navigate}
+                  className={`mt-8 inline-flex justify-center rounded-full px-5 py-3 font-bold transition-colors ${
+                    tier.recommended ? 'bg-pandan text-white hover:bg-pandan-dark' : 'border-2 border-ink text-ink hover:bg-ink hover:text-white'
                   }`}
                 >
-                  <div>
-                    {tier.popular && (
-                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#25D366] text-slate-950 text-xs font-black px-4 py-1 rounded-full shadow">
-                        {isKo ? '가장 인기 있는 플랜' : 'MOST POPULAR'}
-                      </div>
-                    )}
-                    <div className="text-xs font-extrabold text-emerald-700 bg-emerald-50 inline-block px-3 py-1 rounded-full mb-3 border border-emerald-100">
-                      {isKo ? tier.tagKo : tier.tagEn}
-                    </div>
-                    <h3 className="text-2xl font-black text-slate-950 mb-1">{tier.name}</h3>
-                    <p className="text-sm text-slate-500 mb-6 min-h-[40px]">
-                      {isKo ? tier.descKo : tier.descEn}
-                    </p>
-
-                    <div className="flex items-baseline gap-1 mb-2">
-                      <span className="text-lg font-bold text-slate-500">RM</span>
-                      <span className="text-5xl font-black text-slate-950">{price}</span>
-                      <span className="text-sm text-slate-500 font-medium">
-                        / {isKo ? '월' : 'month'}
-                      </span>
-                    </div>
-                    <div className="text-xs text-slate-400 mb-6">
-                      {annual
-                        ? isKo
-                          ? `연간 결제 기준 (월간 RM ${tier.monthlyRM})`
-                          : `Billed annually (RM ${tier.monthlyRM}/mo monthly)`
-                        : isKo
-                        ? '15일 무료 체험 · 언제든 위약금 없이 해지'
-                        : '15-day free trial · Cancel anytime'}
-                    </div>
-
-                    <ul className="space-y-3 mb-8 text-sm">
-                      {(isKo ? tier.featuresKo : tier.featuresEn).map((feat, i) => (
-                        <li key={i} className="flex items-start gap-2.5 text-slate-700">
-                          <Check className="w-4 h-4 text-[#16a34a] shrink-0 mt-0.5" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <button
-                      type="button"
-                      onClick={(e) => toggleWebsiteAddon(e, tier.id)}
-                      className={`w-full mb-4 p-3.5 rounded-2xl border flex items-center justify-between text-xs transition ${
-                        tier.id === 'scale'
-                          ? 'bg-emerald-50 border-emerald-200 cursor-default'
-                          : hasWebsite
-                          ? 'bg-blue-50 border-blue-400 ring-2 ring-blue-200 shadow-sm'
-                          : 'bg-slate-50 border-slate-200 hover:border-blue-300 hover:bg-blue-50/40'
-                      }`}
-                    >
-                      <span className="font-bold text-slate-800 flex items-center gap-2">
-                        <Globe className={`w-4 h-4 ${hasWebsite ? 'text-blue-600' : 'text-slate-400'}`} />
-                        {isKo ? '구글 시트 웹사이트 추가' : 'Add Google-Sheets Website'}
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`font-black ${
-                            tier.id === 'scale'
-                              ? 'text-emerald-600'
-                              : hasWebsite
-                              ? 'text-blue-700'
-                              : 'text-slate-700'
-                          }`}
-                        >
-                          {tier.id === 'scale'
-                            ? isKo
-                              ? '무료 포함 ✓'
-                              : 'INCLUDED FREE'
-                            : hasWebsite
-                            ? '+RM 100 ON'
-                            : '+RM 100 / mo'}
-                        </span>
-                        {tier.id !== 'scale' && (
-                          <span
-                            className={`w-9 h-5 rounded-full p-0.5 transition-colors flex items-center ${
-                              hasWebsite ? 'bg-blue-600 justify-end' : 'bg-slate-300 justify-start'
-                            }`}
-                          >
-                            <span className="w-4 h-4 rounded-full bg-white shadow-sm block" />
-                          </span>
-                        )}
-                      </div>
-                    </button>
-
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        navigate('/contact');
-                      }}
-                      className={`w-full py-3.5 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2 ${
-                        isSelected
-                          ? 'bg-[#25D366] hover:bg-emerald-500 text-slate-950 shadow-md'
-                          : 'bg-slate-900 hover:bg-slate-800 text-white'
-                      }`}
-                    >
-                      {isKo ? `${tier.name} 15일 무료 시작` : `Start ${tier.name} Free Trial`}
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Transparent Meta Fee Box */}
-          <div className="mt-10 bg-blue-50/70 border border-blue-200 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center gap-4">
-            <ShieldCheck className="w-10 h-10 text-blue-600 shrink-0" />
-            <div className="text-sm text-slate-700 leading-relaxed">
-              <strong className="text-slate-950 block mb-1">
-                {isKo
-                  ? '투명한 메타(Meta) 공식 문자 요금 안내 (추가 수수료 0%)'
-                  : '100% Transparent Meta WhatsApp Messaging Fees (0% Markup)'}
-              </strong>
-              {isKo
-                ? '손님이 먼저 말을 걸어 AI가 24시간 내에 답장하는 대화(전체 업무의 95%)는 메타 요금 RM 0 (완전 무료)입니다. 가게가 먼저 발송하는 예약 전날 알림(~RM 0.06/건) 및 단체 프로모션(~RM 0.38/건)만 메타가 사장님 등록 카드로 실비 그대로 직접 청구합니다.'
-                : 'Customer-initiated chats replied within 24 hours cost RM 0 in Meta fees. Only business-initiated outbound templates (24h reminders ~RM 0.06 or promo broadcasts ~RM 0.38) are billed directly by Meta to your linked card at official rates.'}
-            </div>
-          </div>
+                  {t(lang, C.start)}
+                </NavLink>
+              </article>
+            );
+          })}
         </div>
+        <NavLink to="/compare" navigate={navigate} className="mt-8 inline-block font-bold text-pandan-dark underline decoration-2 underline-offset-4 hover:text-ink">
+          {t(lang, C.compare)}
+        </NavLink>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-20 bg-white border-t border-slate-200/80">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-black text-slate-950 mb-3">
-              {isKo ? '자주 묻는 질문 (FAQ)' : 'Frequently Asked Questions'}
-            </h2>
-            <p className="text-slate-600 text-sm">
-              {isKo ? '사장님들이 도입 전 가장 많이 물어보시는 질문들입니다.' : 'Clear answers before you start your 15-day free trial.'}
+      <section className="bg-mist">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <h2 className="text-2xl font-extrabold tracking-[-0.02em] sm:text-3xl">{t(lang, C.metaTitle)}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-ink-soft">{t(lang, C.metaBody)}</p>
+          </div>
+          <div className="self-end">
+            <dl className="divide-y divide-line rounded-2xl bg-white px-6">
+              <div className="flex justify-between gap-4 py-4">
+                <dt className="font-semibold">{t(lang, C.metaReminder)}</dt>
+                <dd className="text-ink-soft">{t(lang, C.metaEach).replace('{x}', '0.06')}</dd>
+              </div>
+              <div className="flex justify-between gap-4 py-4">
+                <dt className="font-semibold">{t(lang, C.metaPromo)}</dt>
+                <dd className="text-ink-soft">{t(lang, C.metaEach).replace('{x}', '0.35')}</dd>
+              </div>
+            </dl>
+            <p className="mt-3 text-sm text-ink-soft">
+              {t(lang, C.metaNote)}{' '}
+              <a href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank" rel="noopener" className="underline underline-offset-2">
+                Meta
+              </a>
             </p>
           </div>
-
-          <div className="space-y-3">
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={idx}
-                  className="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50"
-                >
-                  <button
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:bg-slate-100/60 transition"
-                  >
-                    <span>{isKo ? item.qKo : item.qEn}</span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-slate-500 shrink-0 transition-transform ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-4 bg-white">
-                      {isKo ? item.aKo : item.aEn}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
         </div>
       </section>
-    </div>
+
+      <section className="mx-auto max-w-3xl px-5 py-20">
+        <h2 className="text-3xl font-extrabold tracking-[-0.025em]">{t(lang, C.faq)}</h2>
+        <div className="mt-8 border-t-2 border-ink">
+          {FAQ_ITEMS.map((f) => (
+            <details key={f.q.en} className="group border-b border-line py-5">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-bold">
+                {t(lang, f.q)}
+                <span className="mt-1 text-pandan transition-transform group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 leading-relaxed text-ink-soft">{t(lang, f.a)}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

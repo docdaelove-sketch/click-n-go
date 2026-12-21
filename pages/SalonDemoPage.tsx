@@ -375,6 +375,14 @@ export function SalonDemoPage({ lang }: { lang: Lang }) {
 
   return (
     <div className="bg-slate-50">
+      <div role="note" className="bg-kaya px-5 py-3 text-center text-sm font-semibold text-ink">
+        {{
+          en: 'Sample website. Lumi Hair Studio is a made-up shop that shows what your website could look like.',
+          ms: 'Laman web contoh. Lumi Hair Studio ialah kedai rekaan untuk menunjukkan rupa laman web anda.',
+          zh: '示例网站。Lumi Hair Studio 是虚构的店，用来展示您的网站可以是什么样子。',
+          ko: '샘플 홈페이지입니다. 루미 헤어 스튜디오는 홈페이지 예시를 보여 드리기 위한 가상 매장입니다.',
+        }[lang]}
+      </div>
       {/* Top Modular Template Switcher & Google Sheets Control Bar */}
       <div className="bg-slate-900 text-white border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-3">

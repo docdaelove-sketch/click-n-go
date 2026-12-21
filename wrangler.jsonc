@@ -4,6 +4,8 @@
   "workers_dev": true,
   "previews": {},
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  "previews": {}
 }
