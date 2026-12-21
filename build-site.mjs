@@ -40,7 +40,7 @@ const PAGES = [
   {
     route: 'contact',
     title: "Start 15-Day Free Trial | Contact Click 'n GO",
-    desc: 'Launch your custom 24/7 WhatsApp AI receptionist in 24 hours. Contact Click n GO operated by Toti Castle via WhatsApp or info@clickngoai.com.',
+    desc: 'Launch your custom 24/7 WhatsApp AI receptionist in 24 hours. Contact Click n GO operated by Jin Jin Digital Labs LLC via WhatsApp or info@clickngoai.com.',
     seoHeading: "Start Your 15-Day Free Trial — Click 'n GO",
   },
   {
@@ -52,14 +52,14 @@ const PAGES = [
   {
     route: 'privacy',
     title: "Privacy Policy (PDPA & Meta Compliance) | Click 'n GO",
-    desc: 'Official Privacy Policy for Click n GO operated by Toti Castle (Business Reg. No. 248-27-01627). Compliant with Malaysian PDPA and Meta WhatsApp Cloud API policies.',
-    seoHeading: "Privacy Policy — Click 'n GO (Operated by Toti Castle)",
+    desc: 'Official Privacy Policy for Click n GO operated by Jin Jin Digital Labs LLC (New Mexico, USA). Compliant with Malaysian PDPA and Meta WhatsApp Cloud API policies.',
+    seoHeading: "Privacy Policy — Click 'n GO (Operated by Jin Jin Digital Labs LLC)",
   },
   {
     route: 'terms',
     title: "Terms of Service | Click 'n GO",
-    desc: 'Official Terms of Service for Click n GO operated by Toti Castle (Business Reg. No. 248-27-01627, 256 Garak-ro, Songpa-gu, Seoul, Republic of Korea).',
-    seoHeading: "Terms of Service — Click 'n GO (Operated by Toti Castle)",
+    desc: 'Official Terms of Service for Click n GO operated by Jin Jin Digital Labs LLC (New Mexico LLC, 1209 Mountain Road Pl NE, Ste R, Albuquerque, NM 87110, USA).',
+    seoHeading: "Terms of Service — Click 'n GO (Operated by Jin Jin Digital Labs LLC)",
   },
 ];
 
@@ -97,7 +97,7 @@ function renderHtml(page, version) {
     <main style="max-width:860px;margin:60px auto;padding:24px;font-family:sans-serif;color:#0f172a;">
       <h1>${page.seoHeading}</h1>
       <p>${page.desc}</p>
-      <p>Operated by Toti Castle (Business Reg. No.: 248-27-01627 | 256 Garak-ro, Songpa-gu, Seoul, 05634, Republic of Korea). Contact: info@clickngoai.com</p>
+      <p>Operated by Jin Jin Digital Labs LLC (New Mexico, USA LLC · NM Entity ID: 0008148264 | 1209 Mountain Road Pl NE, Ste R, Albuquerque, NM 87110, USA). Contact: info@clickngoai.com</p>
     </main>
   </div>
   <script src="/app.bundle.js?v=${version}"></script>
