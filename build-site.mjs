@@ -151,10 +151,13 @@ async function run() {
       fs.writeFileSync(path.join(rootDir, 'index.html'), html, 'utf-8');
       fs.writeFileSync(path.join(rootDir, 'public', 'index.html'), html, 'utf-8');
       fs.writeFileSync(path.join(rootDir, '404.html'), html, 'utf-8');
+      fs.writeFileSync(path.join(rootDir, 'public', '404.html'), html, 'utf-8');
     } else {
-      const dir = path.join(rootDir, page.route);
-      fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf-8');
+      for (const base of [rootDir, path.join(rootDir, 'public')]) {
+        const dir = path.join(base, page.route);
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf-8');
+      }
     }
   }
 
