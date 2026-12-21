@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-ssr/
 .env
 *.log
 비지니스 대략적 지도.txt

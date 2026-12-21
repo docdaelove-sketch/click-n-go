@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Menu, X, Globe, ArrowRight, ShieldCheck, Mail } from 'lucide-react';
-import { Lang, RoutePath, LEGAL_INFO, LANG_OPTIONS, NAV_I18N } from './data';
+import { Menu, X } from 'lucide-react';
+import { Lang, RoutePath, LEGAL_INFO, LANG_OPTIONS, NAV, waLink } from './data';
+import { t } from './i18n';
+import { Logo } from '../components/site/Logo';
 
 interface LayoutProps {
   currentPath: RoutePath;
@@ -10,110 +12,112 @@ interface LayoutProps {
   children: React.ReactNode;
 }
 
+const FOOTER = {
+  blurb: {
+    en: 'A WhatsApp assistant that answers customers, takes bookings and collects deposits for Malaysian service shops. Set up for you, in your language.',
+    ms: 'Pembantu WhatsApp yang menjawab pelanggan, mengambil tempahan dan mengutip deposit untuk kedai servis di Malaysia. Kami sediakan untuk anda, dalam bahasa anda.',
+    zh: '为马来西亚服务型商家打造的 WhatsApp 助理：回复客人、接预约、收订金。由我们帮您设置，用您的语言沟通。',
+    ko: '말레이시아 서비스 매장을 위해 손님 응대, 예약, 예약금 수령을 대신하는 WhatsApp 비서입니다. 세팅은 저희가 해 드립니다.',
+  },
+  product: { en: 'Product', ms: 'Produk', zh: '产品', ko: '서비스' },
+  company: { en: 'Company', ms: 'Syarikat', zh: '公司', ko: '회사' },
+  sample: { en: 'Sample shop website', ms: 'Contoh laman web kedai', zh: '商店网站示例', ko: '매장 홈페이지 샘플' },
+  compare: { en: 'Compare prices', ms: 'Banding harga', zh: '价格比较', ko: '가격 비교' },
+  contact: { en: 'Contact', ms: 'Hubungi', zh: '联系我们', ko: '문의' },
+  privacy: { en: 'Privacy policy', ms: 'Dasar privasi', zh: '隐私政策', ko: '개인정보처리방침' },
+  terms: { en: 'Terms of service', ms: 'Terma perkhidmatan', zh: '服务条款', ko: '이용약관' },
+  operated: { en: 'Operated by', ms: 'Dikendalikan oleh', zh: '运营方', ko: '운영' },
+  platform: {
+    en: 'Built on the WhatsApp Business Platform. WhatsApp is a trademark of Meta Platforms, Inc. Click \'n GO is not affiliated with or endorsed by Meta.',
+    ms: 'Dibina di atas WhatsApp Business Platform. WhatsApp ialah tanda dagangan Meta Platforms, Inc. Click \'n GO tidak bergabung dengan atau disokong oleh Meta.',
+    zh: '基于 WhatsApp Business Platform 构建。WhatsApp 是 Meta Platforms, Inc. 的商标。Click \'n GO 与 Meta 并无隶属或背书关系。',
+    ko: 'WhatsApp Business Platform 기반 서비스입니다. WhatsApp은 Meta Platforms, Inc.의 상표이며, Click \'n GO는 Meta와 제휴하거나 보증받은 회사가 아닙니다.',
+  },
+};
+
 export function Layout({ currentPath, navigate, lang, setLang, children }: LayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const isKo = lang === 'ko';
-  const navT = NAV_I18N[lang];
 
   const navItems: { path: RoutePath; label: string }[] = [
-    { path: '/solutions', label: navT.solutions },
-    { path: '/features', label: navT.features },
-    { path: '/compare', label: navT.compare },
-    { path: '/pricing', label: navT.pricing },
-    { path: '/salon-demo', label: navT.samples },
+    { path: '/solutions', label: t(lang, NAV.solutions) },
+    { path: '/features', label: t(lang, NAV.features) },
+    { path: '/pricing', label: t(lang, NAV.pricing) },
+    { path: '/about', label: t(lang, NAV.about) },
   ];
 
-  const handleNav = (e: React.MouseEvent, path: RoutePath) => {
+  const go = (e: React.MouseEvent, path: RoutePath) => {
     e.preventDefault();
     setMobileOpen(false);
     navigate(path);
   };
 
+  const LangSwitch = () => (
+    <div
+      role="group"
+      aria-label="Language"
+      className="inline-flex items-center rounded-full border border-line bg-white p-0.5 text-[13px]"
+    >
+      {LANG_OPTIONS.map((opt) => (
+        <button
+          key={opt.code}
+          type="button"
+          lang={opt.htmlLang}
+          aria-pressed={lang === opt.code}
+          onClick={() => setLang(opt.code)}
+          className={`whitespace-nowrap rounded-full px-2.5 py-1 font-semibold transition-colors ${
+            lang === opt.code ? 'bg-ink text-white' : 'text-ink-soft hover:text-ink'
+          }`}
+        >
+          {opt.label}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          {/* Logo */}
-          <a
-            href="/"
-            onClick={(e) => handleNav(e, '/')}
-            className="flex items-center gap-2.5 group shrink-0"
-          >
-            <img
-              src="/click_n_go_logo.png"
-              alt="Click 'n GO"
-              className="h-9 w-auto rounded-lg shadow-sm"
-            />
-            <div className="flex flex-col">
-              <div className="flex items-baseline gap-1">
-                <span className="inline-flex items-baseline bg-[#11244d] px-2 py-0.5 rounded-md font-black text-base tracking-tight leading-none shadow-sm">
-                  <span className="text-white">Click 'n</span>
-                  <span className="text-[#fed100]">GO</span>
-                </span>
-                <span className="text-slate-500 font-bold text-[11px]">(to bed)</span>
-              </div>
-              <span className="text-[10px] text-emerald-600 font-bold tracking-wider uppercase mt-0.5">
-                Official WhatsApp AI
-              </span>
-            </div>
+    <div className="flex min-h-screen flex-col">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
+        Skip to content
+      </a>
+      <header className="sticky top-0 z-50 border-b border-line/80 bg-paper/95 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+          <a href="/" onClick={(e) => go(e, '/')} aria-label="Click 'n GO home">
+            <Logo />
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {navItems.map((item) => {
-              const active = currentPath === item.path;
-              return (
-                <a
-                  key={item.path}
-                  href={item.path}
-                  onClick={(e) => handleNav(e, item.path)}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                    active
-                      ? 'bg-emerald-50 text-emerald-700'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+            {navItems.map((item) => (
+              <a
+                key={item.path}
+                href={`${item.path}/`}
+                onClick={(e) => go(e, item.path)}
+                aria-current={currentPath === item.path ? 'page' : undefined}
+                className={`rounded-lg px-3 py-2 text-[15px] font-semibold transition-colors ${
+                  currentPath === item.path ? 'text-pandan-dark' : 'text-ink-soft hover:text-ink'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
           </nav>
 
-          {/* Right Actions */}
-          <div className="hidden lg:flex items-center gap-2.5">
-            <div className="inline-flex items-center bg-slate-100 p-1 rounded-full border border-slate-200">
-              {LANG_OPTIONS.map((opt) => (
-                <button
-                  key={opt.code}
-                  onClick={() => setLang(opt.code)}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold transition ${
-                    lang === opt.code
-                      ? 'bg-slate-900 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
+          <div className="hidden items-center gap-3 lg:flex">
+            <LangSwitch />
             <a
-              href="/contact"
-              onClick={(e) => handleNav(e, '/contact')}
-              className="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-emerald-500 text-slate-950 font-extrabold text-sm px-4 py-2 rounded-full shadow-sm shadow-[#25D366]/30 transition"
+              href="/contact/"
+              onClick={(e) => go(e, '/contact')}
+              className="rounded-full bg-pandan px-4 py-2 text-[15px] font-bold text-white transition-colors hover:bg-pandan-dark"
             >
-              {navT.trial}
-              <ArrowRight className="w-4 h-4" />
+              {t(lang, NAV.trial)}
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex items-center gap-1 lg:hidden">
             <select
               value={lang}
               onChange={(e) => setLang(e.target.value as Lang)}
-              className="px-2.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700"
               aria-label="Language"
+              className="rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold text-ink"
             >
               {LANG_OPTIONS.map((opt) => (
                 <option key={opt.code} value={opt.code}>
@@ -122,162 +126,104 @@ export function Layout({ currentPath, navigate, lang, setLang, children }: Layou
               ))}
             </select>
             <button
+              type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="p-2 rounded-lg text-slate-700 hover:bg-slate-100"
-              aria-label="Toggle Menu"
+              className="rounded-lg p-2 text-ink"
+              aria-expanded={mobileOpen}
+              aria-label={t(lang, NAV.menu)}
             >
-              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-2 shadow-lg">
+          <div className="border-t border-line bg-paper px-5 pb-5 pt-2 lg:hidden">
             {navItems.map((item) => (
               <a
                 key={item.path}
-                href={item.path}
-                onClick={(e) => handleNav(e, item.path)}
-                className={`block px-4 py-2.5 rounded-xl text-sm font-bold ${
-                  currentPath === item.path
-                    ? 'bg-emerald-50 text-emerald-700'
-                    : 'text-slate-700 hover:bg-slate-50'
-                }`}
+                href={`${item.path}/`}
+                onClick={(e) => go(e, item.path)}
+                className="block border-b border-line py-3 text-base font-semibold text-ink"
               >
                 {item.label}
               </a>
             ))}
             <a
-              href="/contact"
-              onClick={(e) => handleNav(e, '/contact')}
-              className="block text-center bg-[#25D366] text-slate-950 font-extrabold py-3 rounded-xl mt-3"
+              href="/contact/"
+              onClick={(e) => go(e, '/contact')}
+              className="mt-4 block rounded-full bg-pandan py-3 text-center font-bold text-white"
             >
-              {navT.trial}
+              {t(lang, NAV.trial)}
             </a>
           </div>
         )}
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1">{children}</main>
+      <main id="main" className="flex-1">
+        {children}
+      </main>
 
-      {/* Official Pro Footer (Zero broken '#' links!) */}
-      <footer className="bg-slate-950 text-slate-400 border-t border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
-            {/* Brand */}
-            <div className="space-y-4">
-              <a href="/" onClick={(e) => handleNav(e, '/')} className="flex items-center gap-2.5">
-                <img
-                  src="/click_n_go_logo.png"
-                  alt="Click 'n GO"
-                  className="h-9 w-auto rounded-lg"
-                />
-                <span className="text-white font-black text-lg">
-                  Click 'n<span className="text-[#fed100]">GO</span>{' '}
-                  <span className="text-xs text-slate-400 font-semibold">(to bed)</span>
-                </span>
-              </a>
-              <p className="text-sm leading-relaxed">
-                {isKo
-                  ? '말레이시아 로컬 소상공인을 위한 공식 Meta WhatsApp Cloud API 기반 24시간 AI 예약·결제 자동화 및 구글 시트 연동 웹사이트 플랫폼.'
-                  : 'Done-For-You 24/7 WhatsApp AI booking, DuitNow deposit verification, and Google-Sheets synced websites for Malaysian local businesses.'}
+      <footer className="bg-ink text-white/75">
+        <div className="mx-auto max-w-6xl px-5 py-14">
+          <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+            <div className="max-w-sm space-y-4">
+              <Logo dark />
+              <p className="text-sm leading-relaxed">{t(lang, FOOTER.blurb)}</p>
+              <p className="text-sm">
+                WhatsApp{' '}
+                <a className="font-semibold text-white underline-offset-4 hover:underline" href={waLink()} target="_blank" rel="noopener">
+                  {LEGAL_INFO.whatsappDisplay}
+                </a>
+                <br />
+                Email{' '}
+                <a className="font-semibold text-white underline-offset-4 hover:underline" href={`mailto:${LEGAL_INFO.email}`}>
+                  {LEGAL_INFO.email}
+                </a>
               </p>
-              <div className="inline-flex items-center gap-2 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-full">
-                <ShieldCheck className="w-4 h-4" />
-                Official Meta WhatsApp Cloud API
-              </div>
             </div>
-
-            {/* Product */}
             <div>
-              <h4 className="text-white font-bold mb-4 text-sm uppercase tracking-wider">
-                {isKo ? '서비스 안내' : 'Platform'}
-              </h4>
+              <h2 className="mb-4 text-sm font-bold text-white">{t(lang, FOOTER.product)}</h2>
               <ul className="space-y-2.5 text-sm">
-                <li>
-                  <a href="/solutions" onClick={(e) => handleNav(e, '/solutions')} className="hover:text-[#25D366] transition">
-                    {isKo ? '8대 집중 업종 솔루션' : '8 Target Industries'}
-                  </a>
-                </li>
-                <li>
-                  <a href="/features" onClick={(e) => handleNav(e, '/features')} className="hover:text-[#25D366] transition">
-                    {isKo ? '핵심 기능 & 구글 시트 웹사이트' : 'Features & Sheet Website'}
-                  </a>
-                </li>
-                <li>
-                  <a href="/compare" onClick={(e) => handleNav(e, '/compare')} className="hover:text-[#25D366] transition">
-                    {isKo ? '타 유사 서비스와 비교' : 'Compare vs Similar Platforms'}
-                  </a>
-                </li>
-                <li>
-                  <a href="/salon-demo" onClick={(e) => handleNav(e, '/salon-demo')} className="hover:text-[#25D366] transition">
-                    {isKo ? '미용실 샘플 홈페이지 보기' : 'Live Hair Salon Website Demo'}
-                  </a>
-                </li>
+                {[
+                  { path: '/solutions' as RoutePath, label: t(lang, NAV.solutions) },
+                  { path: '/features' as RoutePath, label: t(lang, NAV.features) },
+                  { path: '/pricing' as RoutePath, label: t(lang, NAV.pricing) },
+                  { path: '/compare' as RoutePath, label: t(lang, FOOTER.compare) },
+                  { path: '/salon-demo' as RoutePath, label: t(lang, FOOTER.sample) },
+                ].map((l) => (
+                  <li key={l.path}>
+                    <a href={`${l.path}/`} onClick={(e) => go(e, l.path)} className="hover:text-white">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
-
-            {/* Company */}
             <div>
-              <h4 className="text-white font-bold mb-4 text-sm uppercase tracking-wider">
-                {isKo ? '요금 및 문의' : 'Company'}
-              </h4>
+              <h2 className="mb-4 text-sm font-bold text-white">{t(lang, FOOTER.company)}</h2>
               <ul className="space-y-2.5 text-sm">
-                <li>
-                  <a href="/pricing" onClick={(e) => handleNav(e, '/pricing')} className="hover:text-[#25D366] transition">
-                    {isKo ? '투명한 요금제 & FAQ' : 'Pricing & FAQ'}
-                  </a>
-                </li>
-                <li>
-                  <a href="/contact" onClick={(e) => handleNav(e, '/contact')} className="hover:text-[#25D366] transition">
-                    {isKo ? '15일 무료 체험 신청' : 'Start 15-Day Free Trial'}
-                  </a>
-                </li>
-                <li>
-                  <a href={`mailto:${LEGAL_INFO.email}`} className="hover:text-[#25D366] transition inline-flex items-center gap-1.5">
-                    <Mail className="w-3.5 h-3.5" /> {LEGAL_INFO.email}
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Legal */}
-            <div>
-              <h4 className="text-white font-bold mb-4 text-sm uppercase tracking-wider">
-                {isKo ? '법적 고지' : 'Legal & Compliance'}
-              </h4>
-              <ul className="space-y-2.5 text-sm">
-                <li>
-                  <a href="/privacy" onClick={(e) => handleNav(e, '/privacy')} className="hover:text-[#25D366] transition">
-                    {isKo ? '개인정보처리방침 (Privacy Policy)' : 'Privacy Policy (PDPA)'}
-                  </a>
-                </li>
-                <li>
-                  <a href="/terms" onClick={(e) => handleNav(e, '/terms')} className="hover:text-[#25D366] transition">
-                    {isKo ? '서비스 이용약관 (Terms of Service)' : 'Terms of Service'}
-                  </a>
-                </li>
+                {[
+                  { path: '/about' as RoutePath, label: t(lang, NAV.about) },
+                  { path: '/contact' as RoutePath, label: t(lang, FOOTER.contact) },
+                  { path: '/privacy' as RoutePath, label: t(lang, FOOTER.privacy) },
+                  { path: '/terms' as RoutePath, label: t(lang, FOOTER.terms) },
+                ].map((l) => (
+                  <li key={l.path}>
+                    <a href={`${l.path}/`} onClick={(e) => go(e, l.path)} className="hover:text-white">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
 
-          {/* Bottom Legal Business Bar (Must match Meta Business Verification & Stripe entity records exactly) */}
-          <div className="pt-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs text-slate-500">
-            <p className="leading-relaxed">
-              © 2026 Click 'n GO (to bed). Operated by <strong className="text-slate-300">{LEGAL_INFO.companyName}</strong>{' '}
-              ({LEGAL_INFO.entityType} · {LEGAL_INFO.regLabel}: {LEGAL_INFO.regNo} | {LEGAL_INFO.address}). All rights reserved.
+          <div className="mt-12 space-y-2 border-t border-white/15 pt-6 text-xs leading-relaxed text-white/60">
+            <p>
+              © 2026 Click 'n GO. {t(lang, FOOTER.operated)} <strong className="text-white/85">{LEGAL_INFO.companyName}</strong>, {LEGAL_INFO.entityType} ({LEGAL_INFO.regLabel}: {LEGAL_INFO.regNo}), {LEGAL_INFO.address}.
             </p>
-            <div className="flex items-center gap-3 shrink-0 font-bold text-slate-400">
-              <span>DuitNow</span>
-              <span>·</span>
-              <span>FPX</span>
-              <span>·</span>
-              <span>Stripe</span>
-              <span>·</span>
-              <span>Meta Cloud API</span>
-            </div>
+            <p>{t(lang, FOOTER.platform)}</p>
           </div>
         </div>
       </footer>
