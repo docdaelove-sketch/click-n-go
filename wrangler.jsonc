@@ -2,6 +2,7 @@
   "name": "click-n-go",
   "compatibility_date": "2025-04-01",
   "workers_dev": true,
+  "previews": {},
   "assets": {
     "directory": "./public"
   }
