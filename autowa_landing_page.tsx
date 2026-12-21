@@ -146,7 +146,7 @@ const translations = {
     footerContact: "Contact Us (WhatsApp)",
     footerPrivacy: "Privacy Policy",
     footerTerms: "Terms of Service",
-    footerRights: "© 2026 Click 'n GO (to bed). Operated by Toti Castle (Business Reg. No.: 248-27-01627 | 256 Garak-ro, Songpa-gu, Seoul, 05634, Republic of Korea). All rights reserved."
+    footerRights: "© 2026 Click 'n GO (to bed). Operated by Jin Jin Digital Labs LLC (New Mexico, USA LLC · NM Entity ID: 0008148264 | 1209 Mountain Road Pl NE, Ste R, Albuquerque, NM 87110, USA). All rights reserved."
   },
   ko: {
     navFeatures: "주요 기능",
@@ -282,7 +282,7 @@ const translations = {
     footerContact: "도입 상담 (WhatsApp)",
     footerPrivacy: "개인정보 처리방침",
     footerTerms: "서비스 이용약관",
-    footerRights: "© 2026 Click 'n GO (to bed). Operated by Toti Castle (Business Reg. No.: 248-27-01627 | 256 Garak-ro, Songpa-gu, Seoul, 05634, Republic of Korea). All rights reserved."
+    footerRights: "© 2026 Click 'n GO (to bed). Operated by Jin Jin Digital Labs LLC (New Mexico, USA LLC · NM Entity ID: 0008148264 | 1209 Mountain Road Pl NE, Ste R, Albuquerque, NM 87110, USA). All rights reserved."
   },
   ms: {
     navFeatures: "Ciri-ciri",

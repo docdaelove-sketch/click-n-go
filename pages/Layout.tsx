@@ -263,11 +263,11 @@ export function Layout({ currentPath, navigate, lang, setLang, children }: Layou
             </div>
           </div>
 
-          {/* Bottom Legal Business Bar (Matches Toti Castle Meta Verification 100%) */}
+          {/* Bottom Legal Business Bar (Must match Meta Business Verification & Stripe entity records exactly) */}
           <div className="pt-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs text-slate-500">
             <p className="leading-relaxed">
               © 2026 Click 'n GO (to bed). Operated by <strong className="text-slate-300">{LEGAL_INFO.companyName}</strong>{' '}
-              (Business Reg. No.: {LEGAL_INFO.regNo} | {LEGAL_INFO.address}). All rights reserved.
+              ({LEGAL_INFO.entityType} · {LEGAL_INFO.regLabel}: {LEGAL_INFO.regNo} | {LEGAL_INFO.address}). All rights reserved.
             </p>
             <div className="flex items-center gap-3 shrink-0 font-bold text-slate-400">
               <span>DuitNow</span>

@@ -52,7 +52,9 @@ export function ContactPage({ lang }: { lang: Lang }) {
                 <div>
                   <div className="text-xs text-slate-400 font-bold">Operated By</div>
                   <div className="font-bold text-slate-900">{LEGAL_INFO.companyName}</div>
-                  <div className="text-xs text-slate-500">Reg. No.: {LEGAL_INFO.regNo}</div>
+                  <div className="text-xs text-slate-500">{LEGAL_INFO.entityType}</div>
+                  <div className="text-xs text-slate-500">{LEGAL_INFO.regLabel}: {LEGAL_INFO.regNo}</div>
+                  <div className="text-xs text-slate-500">{LEGAL_INFO.address}</div>
                 </div>
               </div>
             </div>
@@ -170,7 +172,7 @@ export function PrivacyPolicyPage({ lang }: { lang: Lang }) {
           {isKo ? '개인정보처리방침 (Privacy Policy)' : 'Privacy Policy'}
         </h1>
         <p className="text-xs text-slate-500 mb-8">
-          Last Updated: December 2026 · Operated by {LEGAL_INFO.companyName} (Reg. No.: {LEGAL_INFO.regNo})
+          Last Updated: December 2026 · Operated by {LEGAL_INFO.companyName} ({LEGAL_INFO.regLabel}: {LEGAL_INFO.regNo})
         </p>
 
         <div className="space-y-6 text-sm text-slate-700 leading-relaxed">
@@ -178,7 +180,7 @@ export function PrivacyPolicyPage({ lang }: { lang: Lang }) {
             <h2 className="text-lg font-bold text-slate-900 mb-2">1. Entity & Contact Information</h2>
             <p>
               Click 'n GO ({LEGAL_INFO.domain}) is operated by <strong>{LEGAL_INFO.companyName}</strong>{' '}
-              (Business Registration No.: {LEGAL_INFO.regNo}), located at {LEGAL_INFO.address}. For privacy inquiries,
+              ({LEGAL_INFO.entityType}, {LEGAL_INFO.regLabel}: {LEGAL_INFO.regNo}), located at {LEGAL_INFO.address}. For privacy inquiries,
               contact us at <strong>{LEGAL_INFO.email}</strong>.
             </p>
           </div>
@@ -221,7 +223,7 @@ export function TermsOfServicePage({ lang }: { lang: Lang }) {
           {isKo ? '서비스 이용약관 (Terms of Service)' : 'Terms of Service'}
         </h1>
         <p className="text-xs text-slate-500 mb-8">
-          Effective Date: December 2026 · Operated by {LEGAL_INFO.companyName} (Reg. No.: {LEGAL_INFO.regNo})
+          Effective Date: December 2026 · Operated by {LEGAL_INFO.companyName} ({LEGAL_INFO.regLabel}: {LEGAL_INFO.regNo})
         </p>
 
         <div className="space-y-6 text-sm text-slate-700 leading-relaxed">
@@ -252,7 +254,7 @@ export function TermsOfServicePage({ lang }: { lang: Lang }) {
           <div>
             <h2 className="text-lg font-bold text-slate-900 mb-2">4. Contact</h2>
             <p>
-              Operated by <strong>{LEGAL_INFO.companyName}</strong> ({LEGAL_INFO.regNo}) · {LEGAL_INFO.address} ·{' '}
+              Operated by <strong>{LEGAL_INFO.companyName}</strong> ({LEGAL_INFO.entityType}, {LEGAL_INFO.regLabel}: {LEGAL_INFO.regNo}) · {LEGAL_INFO.address} ·{' '}
               <strong>{LEGAL_INFO.email}</strong>
             </p>
           </div>
