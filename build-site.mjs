@@ -1,6 +1,8 @@
 import { build } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
+import { execFileSync } from 'child_process';
+import { pathToFileURL } from 'url';
 import path from 'path';
 
 const rootDir = process.cwd();
@@ -9,98 +11,86 @@ const BASE_URL = 'https://clickngoai.com';
 const PAGES = [
   {
     route: '',
-    title: "Click 'n GO | 24/7 WhatsApp AI Booking & Synced Websites for Local Businesses",
-    desc: 'Turn every WhatsApp chat into a confirmed booking. Done-For-You 24/7 multilingual AI receptionist, DuitNow deposit verification, and Google-Sheets synced shop websites.',
-    seoHeading: "Click 'n GO — Done-For-You 24/7 WhatsApp AI Booking for Local Businesses",
+    title: "Click 'n GO | WhatsApp booking assistant for Malaysian shops",
+    desc: 'Answers your customers on WhatsApp in English, BM, Chinese and Korean, books them into your calendar and asks for a DuitNow deposit. Set up for you. From RM 149/month with a 15-day free trial.',
   },
   {
     route: 'solutions',
-    title: "8 Target Industries & Live AI Demo | Click 'n GO",
-    desc: 'Purpose-built WhatsApp AI automation for Hair Salons, Spas, Dental Clinics, Auto Detailing, Tuition Centers, Aircond Repair, Home Cleaning & Custom Catering.',
-    seoHeading: '8 Service Industries Powered by Official Meta WhatsApp Cloud API',
+    title: "Industries: salons, spas, clinics and more | Click 'n GO",
+    desc: 'How the Click n GO WhatsApp assistant works for hair salons, spas, dental clinics, car detailing, tuition centres, aircond repair, home cleaning and custom cakes. Try three sample shops.',
   },
   {
     route: 'features',
-    title: "9 Core Features & Google-Sheets Synced Website | Click 'n GO",
-    desc: 'Edit one Google Sheet to update both your Google-SEO shop website and your 24/7 WhatsApp AI bot. Includes DuitNow receipt verification, auto lead sheets & nightly briefings.',
-    seoHeading: '9 Core WhatsApp AI Automations + Google-Sheets Synced Website',
+    title: "What it does | Click 'n GO",
+    desc: 'Replies in four languages, books by staff and service length, DuitNow deposits, reminders, customer list in your own Google Sheet, and an optional shop website.',
   },
   {
     route: 'compare',
-    title: "Click 'n GO vs Similar WhatsApp Platforms (2026 Comparison)",
-    desc: 'Transparent comparison of pricing, 24h Done-For-You setup, DuitNow deposit checks, and Google-Sheets websites vs other WhatsApp automation platforms in Malaysia.',
-    seoHeading: "Click 'n GO vs Similar WhatsApp Platforms",
+    title: "Compare WhatsApp tools in Malaysia | Click 'n GO",
+    desc: 'Listed monthly prices and who does the setup: Click n GO, SleekFlow, Wati and Hiiiilo, with sources, checked December 2026.',
   },
   {
     route: 'pricing',
-    title: "Transparent Pricing (RM 149 - RM 399) & FAQ | Click 'n GO",
-    desc: 'Starts at RM 149/mo with 15-day free trial. Add a Google-Sheets synced shop website for +RM 100/mo (FREE in Scale). 0% markup on official Meta messaging fees.',
-    seoHeading: 'Transparent Monthly Pricing in MYR — Built for Local Businesses',
+    title: "Pricing: RM 149 to RM 399 a month | Click 'n GO",
+    desc: 'Starter RM 149, Pro RM 249, Scale RM 399 per month. Setup included, 15-day free trial, no contract. Meta message fees billed to you directly with no markup.',
+  },
+  {
+    route: 'about',
+    title: "About us | Click 'n GO",
+    desc: 'Who runs Click n GO, company registration details and how to reach us on WhatsApp or email.',
   },
   {
     route: 'contact',
-    title: "Start 15-Day Free Trial | Contact Click 'n GO",
-    desc: 'Launch your custom 24/7 WhatsApp AI receptionist in 24 hours. Contact Click n GO operated by Jin Jin Digital Labs LLC via WhatsApp or info@clickngoai.com.',
-    seoHeading: "Start Your 15-Day Free Trial — Click 'n GO",
+    title: "Start a 15-day free trial | Click 'n GO",
+    desc: 'Tell us about your shop and continue on WhatsApp. We set up your assistant and you test it before customers see it.',
   },
   {
     route: 'salon-demo',
-    title: "Live Hair Salon Website Sample (Google Sheets Synced) | Click 'n GO",
-    desc: 'Preview our +RM 100/mo Google-Sheets synced hair salon website featuring stylists, live style pricing gallery, and instant WhatsApp AI booking.',
-    seoHeading: 'Lumi Hair Studio — Live Google-Sheets Synced Salon Website Demo',
+    title: "Sample shop website (Google Sheets) | Click 'n GO",
+    desc: 'A sample hair salon website that updates from a Google Sheet, available for RM 100/month or included in the Scale plan.',
   },
   {
     route: 'privacy',
-    title: "Privacy Policy (PDPA & Meta Compliance) | Click 'n GO",
-    desc: 'Official Privacy Policy for Click n GO operated by Jin Jin Digital Labs LLC (New Mexico, USA). Compliant with Malaysian PDPA and Meta WhatsApp Cloud API policies.',
-    seoHeading: "Privacy Policy — Click 'n GO (Operated by Jin Jin Digital Labs LLC)",
+    title: "Privacy policy | Click 'n GO",
+    desc: 'Privacy policy for Click n GO, operated by Jin Jin Digital Labs LLC (New Mexico, USA). How customer data is handled under the Malaysian PDPA.',
   },
   {
     route: 'terms',
-    title: "Terms of Service | Click 'n GO",
-    desc: 'Official Terms of Service for Click n GO operated by Jin Jin Digital Labs LLC (New Mexico LLC, 1209 Mountain Road Pl NE, Ste R, Albuquerque, NM 87110, USA).',
-    seoHeading: "Terms of Service — Click 'n GO (Operated by Jin Jin Digital Labs LLC)",
+    title: "Terms of service | Click 'n GO",
+    desc: 'Terms of service for Click n GO, operated by Jin Jin Digital Labs LLC, 1209 Mountain Road Pl NE, Ste R, Albuquerque, NM 87110, USA.',
   },
 ];
 
-function renderHtml(page, version) {
+function esc(s) {
+  return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
+function renderHtml(page, version, body) {
   const canonical = page.route ? `${BASE_URL}/${page.route}/` : `${BASE_URL}/`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${page.title}</title>
-  <link rel="icon" type="image/png" href="/click_n_go_logo.png" />
-  <meta name="description" content="${page.desc}" />
+  <title>${esc(page.title)}</title>
+  <meta name="description" content="${esc(page.desc)}" />
   <link rel="canonical" href="${canonical}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#15233f" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="${page.title}" />
-  <meta property="og:description" content="${page.desc}" />
+  <meta property="og:site_name" content="Click 'n GO" />
+  <meta property="og:title" content="${esc(page.title)}" />
+  <meta property="og:description" content="${esc(page.desc)}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${BASE_URL}/click_n_go_logo.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: ["class"],
-      theme: {
-        container: { center: true, padding: "2rem", screens: { "2xl": "1400px" } },
-      },
-    }
-  </script>
-  <style>
-    html { scroll-behavior: smooth; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/app.css?v=${version}" />
 </head>
-<body class="bg-slate-50">
-  <div id="root">
-    <main style="max-width:860px;margin:60px auto;padding:24px;font-family:sans-serif;color:#0f172a;">
-      <h1>${page.seoHeading}</h1>
-      <p>${page.desc}</p>
-      <p>Operated by Jin Jin Digital Labs LLC (New Mexico, USA LLC · NM Entity ID: 0008148264 | 1209 Mountain Road Pl NE, Ste R, Albuquerque, NM 87110, USA). Contact: info@clickngoai.com</p>
-    </main>
-  </div>
-  <script src="/app.bundle.js?v=${version}"></script>
+<body>
+  <div id="root">${body}</div>
+  <script src="/app.bundle.js?v=${version}" defer></script>
 </body>
 </html>
 `;
@@ -125,13 +115,38 @@ async function run() {
     },
   });
 
+  // Server bundle used only at build time to pre-render each route's HTML.
+  await build({
+    configFile: false,
+    root: rootDir,
+    plugins: [react()],
+    resolve: { alias: { '@': rootDir } },
+    logLevel: 'warn',
+    build: {
+      outDir: 'dist-ssr',
+      emptyOutDir: true,
+      ssr: path.join(rootDir, 'ssr-entry.tsx'),
+      rollupOptions: { output: { entryFileNames: 'ssr-entry.mjs', format: 'es' } },
+    },
+  });
+  const { render } = await import(pathToFileURL(path.join(rootDir, 'dist-ssr', 'ssr-entry.mjs')).href);
+
+  // Compiled Tailwind CSS (replaces the Tailwind CDN script).
+  execFileSync(
+    path.join(rootDir, 'node_modules', '.bin', 'tailwindcss'),
+    ['-i', path.join(rootDir, 'styles', 'site.css'), '-o', path.join(rootDir, 'app.css'), '--minify'],
+    { stdio: 'inherit' }
+  );
+  fs.copyFileSync(path.join(rootDir, 'app.css'), path.join(rootDir, 'public', 'app.css'));
+  fs.copyFileSync(path.join(rootDir, 'favicon.svg'), path.join(rootDir, 'public', 'favicon.svg'));
+
   const version = Date.now();
   const bundleJs = fs.readFileSync(path.join(rootDir, 'dist', 'app.bundle.js'), 'utf-8');
   fs.writeFileSync(path.join(rootDir, 'app.bundle.js'), bundleJs, 'utf-8');
   fs.writeFileSync(path.join(rootDir, 'public', 'app.bundle.js'), bundleJs, 'utf-8');
 
   for (const page of PAGES) {
-    const html = renderHtml(page, version);
+    const html = renderHtml(page, version, render(page.route ? `/${page.route}/` : '/'));
     if (!page.route) {
       fs.writeFileSync(path.join(rootDir, 'index.html'), html, 'utf-8');
       fs.writeFileSync(path.join(rootDir, 'public', 'index.html'), html, 'utf-8');

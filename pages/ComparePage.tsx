@@ -1,95 +1,76 @@
 import React from 'react';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
-import { COMPARE_ROWS, Lang, RoutePath } from './data';
+import { COMPARE_CHECKED, COMPARE_COLS, Lang, RoutePath } from './data';
+import { t } from './i18n';
+import { NavLink, PageIntro, btnPrimary } from '../components/site/ui';
 
-interface ComparePageProps {
-  lang: Lang;
-  navigate: (path: RoutePath) => void;
-}
+const C = {
+  title: {
+    en: "Click 'n GO compared with other WhatsApp tools in Malaysia",
+    ms: "Click 'n GO berbanding alat WhatsApp lain di Malaysia",
+    zh: "Click 'n GO 与马来西亚其他 WhatsApp 工具的比较",
+    ko: "Click 'n GO와 말레이시아 다른 WhatsApp 서비스 비교",
+  },
+  lead: {
+    en: 'Two things matter most to a small shop: what it costs each month, and who does the setup.',
+    ms: 'Dua perkara paling penting untuk kedai kecil: kos setiap bulan, dan siapa yang menyediakannya.',
+    zh: '对小店来说，最重要的是两件事：每月要花多少钱，以及谁来设置。',
+    ko: '작은 매장에 가장 중요한 건 두 가지입니다. 매달 얼마인지, 그리고 세팅을 누가 하는지.',
+  },
+  colTool: { en: 'Tool', ms: 'Alat', zh: '工具', ko: '서비스' },
+  colPrice: { en: 'Listed price', ms: 'Harga tersenarai', zh: '标价', ko: '공개 가격' },
+  colSetup: { en: 'Who sets it up', ms: 'Siapa yang sediakan', zh: '谁来设置', ko: '세팅 주체' },
+  source: { en: 'Source', ms: 'Sumber', zh: '来源', ko: '출처' },
+  whenOther: { en: 'When another tool is the better choice', ms: 'Bila alat lain lebih sesuai', zh: '什么情况下其他工具更合适', ko: '다른 서비스가 더 나은 경우' },
+  whenOtherBody: {
+    en: 'If you have a large team answering many channels (Instagram, Facebook, website chat) and need connections to a CRM such as HubSpot or Salesforce, the bigger platforms above are built for that. Click \'n GO is built for one to ten person shops that mostly take bookings on WhatsApp.',
+    ms: 'Jika anda mempunyai pasukan besar yang menjawab banyak saluran (Instagram, Facebook, chat laman web) dan perlukan sambungan ke CRM seperti HubSpot atau Salesforce, platform besar di atas dibina untuk itu. Click \'n GO dibina untuk kedai satu hingga sepuluh orang yang kebanyakannya menerima tempahan melalui WhatsApp.',
+    zh: '如果您有大团队同时处理 Instagram、Facebook、网站聊天等多个渠道，并需要连接 HubSpot 或 Salesforce 等 CRM，上面的大型平台更适合。Click \'n GO 专为主要通过 WhatsApp 接预约的1至10人小店而设计。',
+    ko: '여러 채널(인스타그램, 페이스북, 웹 채팅)을 큰 팀이 함께 응대하고 HubSpot·Salesforce 같은 CRM 연동이 필요하다면 위의 대형 플랫폼이 맞습니다. Click \'n GO는 주로 WhatsApp으로 예약을 받는 1~10인 매장을 위해 만들었습니다.',
+  },
+  cta: { en: 'Start 15-day free trial', ms: 'Mula percubaan percuma 15 hari', zh: '开始15天免费试用', ko: '15일 무료 체험 시작' },
+};
 
-export function ComparePage({ lang, navigate }: ComparePageProps) {
-  const isKo = lang === 'ko';
-
+export function ComparePage({ lang, navigate }: { lang: Lang; navigate: (path: RoutePath) => void }) {
   return (
-    <div>
-      {/* Header */}
-      <section className="bg-white pt-16 pb-14 border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs border border-emerald-200 mb-4">
-            {isKo ? '투명한 정면 비교 · 2026년 말레이시아 기준' : 'Transparent Head-to-Head Comparison · 2026'}
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-black text-slate-950 mb-4 tracking-tight break-keep">
-            {isKo
-              ? "Click 'n GO vs 타 유사 왓츠앱 서비스 비교"
-              : "Click 'n GO vs Similar WhatsApp Platforms"}
-          </h1>
-          <p className="text-slate-600 text-lg max-w-2xl mx-auto break-keep">
-            {isKo
-              ? '대기업용 비싼 DIY 툴과 로컬 매장 전용 올인원 서비스의 차이를 숫자로 직접 비교해 보세요.'
-              : 'See why Malaysian salons, clinics, and service shops save 50%+ and launch 10x faster with Click \'n GO.'}
-          </p>
-        </div>
-      </section>
-
-      {/* Comparison Matrix */}
-      <section className="py-16 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[720px]">
-              <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/80">
-                  <th className="py-5 px-6 text-xs font-black uppercase tracking-wider text-slate-500">
-                    {isKo ? '비교 항목' : 'Feature / Metric'}
-                  </th>
-                  <th className="py-5 px-6 text-sm font-black text-emerald-800 bg-emerald-50/70 border-x border-emerald-200/60">
-                    Click 'n GO ⭐
-                  </th>
-                  <th className="py-5 px-6 text-sm font-bold text-slate-700">Wati.io</th>
-                  <th className="py-5 px-6 text-sm font-bold text-slate-700">SleekFlow</th>
-                  <th className="py-5 px-6 text-sm font-bold text-slate-700">Respond.io</th>
+    <>
+      <PageIntro title={t(lang, C.title)} lead={t(lang, C.lead)} />
+      <section className="mx-auto max-w-6xl px-5 py-14">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[640px] border-collapse text-left">
+            <thead>
+              <tr className="border-b-2 border-ink text-sm text-ink-soft">
+                <th scope="col" className="py-3 pr-6 font-bold">{t(lang, C.colTool)}</th>
+                <th scope="col" className="py-3 pr-6 font-bold">{t(lang, C.colPrice)}</th>
+                <th scope="col" className="py-3 pr-6 font-bold">{t(lang, C.colSetup)}</th>
+                <th scope="col" className="py-3 font-bold">{t(lang, C.source)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARE_COLS.map((c, i) => (
+                <tr key={c.name} className={`border-b border-line ${i === 0 ? 'bg-kaya-soft' : ''}`}>
+                  <th scope="row" className="py-4 pl-2 pr-6 font-bold">{c.name}</th>
+                  <td className="py-4 pr-6">{t(lang, c.price)}</td>
+                  <td className="py-4 pr-6 text-ink-soft">{t(lang, c.setup)}</td>
+                  <td className="py-4 text-sm">
+                    <a href={c.source} target="_blank" rel="noopener" className="text-pandan-dark underline underline-offset-2">
+                      {new URL(c.source).hostname.replace('www.', '')}
+                    </a>
+                  </td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
-                {COMPARE_ROWS.map((row, idx) => (
-                  <tr key={idx} className={row.highlight ? 'bg-emerald-50/20' : ''}>
-                    <td className="py-4 px-6 font-bold text-slate-800">
-                      {isKo ? row.featureKo : row.featureEn}
-                    </td>
-                    <td className="py-4 px-6 font-extrabold text-emerald-800 bg-emerald-50/50 border-x border-emerald-200/60">
-                      {row.clickngo}
-                    </td>
-                    <td className="py-4 px-6 text-slate-600">{row.wati}</td>
-                    <td className="py-4 px-6 text-slate-600">{row.sleekflow}</td>
-                    <td className="py-4 px-6 text-slate-600">{row.respond}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 max-w-3xl text-sm text-ink-soft">{t(lang, COMPARE_CHECKED)}</p>
 
-          {/* Honest Disclaimer & Positioning */}
-          <div className="mt-10 bg-slate-900 text-white rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-              <h3 className="text-xl font-black mb-2 flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-[#25D366]" />
-                {isKo ? '솔직하게 말씀드립니다: 타 유사 플랫폼이 더 맞는 경우' : 'Honest Advice: When Should You Choose Other Platforms?'}
-              </h3>
-              <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
-                {isKo
-                  ? '상담원 50명이 동시에 일하는 대기업이거나 Salesforce/HubSpot CRM과 8개 SNS를 복잡하게 엮어야 한다면 Respond.io나 SleekFlow가 맞습니다. 하지만 1~10명 규모의 로컬 매장이 최소 비용으로 24시간 예약·예약금·공식 홈페이지까지 한 번에 끝내고 싶다면 Click \'n GO가 압도적으로 유리합니다.'
-                  : 'If you run a 50-agent enterprise call center needing Salesforce CRM and 8 social channels, choose Respond.io or SleekFlow. If you are a Malaysian local business wanting effortless 24/7 WhatsApp bookings, DuitNow deposits, and a synced website at half the price, Click \'n GO is built for you.'}
-              </p>
-            </div>
-            <button
-              onClick={() => navigate('/contact')}
-              className="shrink-0 inline-flex items-center gap-2 bg-[#25D366] hover:bg-emerald-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-full transition"
-            >
-              {isKo ? '15일 무료 체험 신청' : 'Start 15-Day Free Trial'}
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
+        <div className="mt-14 max-w-3xl">
+          <h2 className="text-2xl font-extrabold tracking-[-0.02em]">{t(lang, C.whenOther)}</h2>
+          <p className="mt-3 text-lg leading-relaxed text-ink-soft">{t(lang, C.whenOtherBody)}</p>
+          <NavLink to="/contact" navigate={navigate} className={`${btnPrimary} mt-8`}>
+            {t(lang, C.cta)}
+          </NavLink>
         </div>
       </section>
-    </div>
+    </>
   );
 }
